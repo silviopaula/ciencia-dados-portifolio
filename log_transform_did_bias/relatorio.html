@@ -20,7 +20,12 @@ div{overflow:auto;margin:18px 0}
 table{width:100%;border-collapse:collapse;background:white;font-variant-numeric:tabular-nums;font-size:15px}
 td,th{padding:12px;text-align:right;white-space:nowrap;border-bottom:1px solid #d6dfdf}
 td:first-child,th:first-child{text-align:left}
-th{background:#163849;color:white}
+th{background:#163849;color:white;white-space:normal;line-height:1.3}
+td,th{padding:10px 7px;font-size:14px}
+td{white-space:normal}
+td:nth-child(3){min-width:75px}
+table:has(th:nth-child(9)) td:nth-child(6){font-weight:700;color:#00665e;background:#e2f3ee}
+table:has(th:nth-child(9)) td:nth-child(8){font-weight:700}
 tr:nth-child(even){background:#eef4f3}
 figure{margin:30px 0;padding:16px;background:#153647;color:white;border-radius:12px}
 svg{display:block;width:100%;font:bold 17px system-ui}
@@ -54,6 +59,7 @@ figcaption{text-align:center;font-size:14px}
 <p>São <strong>90 lojas em cinco semanas</strong>. Trinta aderem na semana 2, trinta na semana 3 e trinta nunca aderem. Cada grupo tem a mesma distribuição de porte, com média 1. A adesão é permanente e não há antecipação.</p>
 <p>Sem programa, as participantes partem de 200 vendas e as demais de 100, antes do ajuste por porte. A cada semana todas ganham 10 vendas multiplicadas pelo porte. O programa acrescenta 5 vezes o porte por semana ativa. Logo, <strong>cada loja tratada ganha vendas</strong>. Usamos vendas esperadas, que podem ser fracionárias.</p>
 <p>O painel é determinístico para isolar a escolha da escala. Guardamos Y₀, o resultado sem tratamento, exclusivamente para conferir as estimativas. Em uma aplicação real ele seria desconhecido após a adesão.</p>
+<p><strong>ATT (Average Treatment Effect on the Treated)</strong> é o efeito médio do tratamento sobre as lojas tratadas. Em vendas, calculamos a diferença entre as vendas com e sem programa para cada loja tratada e tiramos a média. Em percentual, calculamos primeiro a variação relativa ao cenário sem programa de cada loja. A tabela a seguir mostra vendas observadas por grupo. As estimativas do ATT aparecem a partir da seção 2.</p>
 
 <details><summary>Ver código Python · 1</summary><pre>from pathlib import Path
 import numpy as np
@@ -149,20 +155,23 @@ def percentual(beta):
 b = contraste(p, 2, 2, &quot;logY&quot;)
 ativos = p.query(&quot;g == 2 and t == 2&quot;)
 real = 100 * (ativos.Y / ativos.Y0 - 1).mean()
-tabela(pd.DataFrame({&quot;DiD em vendas&quot;:[contraste(p, 2, 2, &quot;Y&quot;)],
-                     &quot;β em log&quot;:[b], &quot;DiD convertido (%)&quot;:[percentual(b)],
-                     &quot;Efeito real (%)&quot;:[real]}), 4)</pre></details>
+tabela(pd.DataFrame({&quot;ATT verdadeiro (vendas)&quot;:[(ativos.Y-ativos.Y0).mean()],
+                     &quot;ATT estimado (vendas)&quot;:[contraste(p, 2, 2, &quot;Y&quot;)],
+                     &quot;β em log&quot;:[b], &quot;Estimativa via log (%)&quot;:[percentual(b)],
+                     &quot;ATT verdadeiro (%)&quot;:[real]}), 4)</pre></details>
 <div><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
-      <th>DiD em vendas</th>
+      <th>ATT verdadeiro (vendas)</th>
+      <th>ATT estimado (vendas)</th>
       <th>β em log</th>
-      <th>DiD convertido (%)</th>
-      <th>Efeito real (%)</th>
+      <th>Estimativa via log (%)</th>
+      <th>ATT verdadeiro (%)</th>
     </tr>
   </thead>
   <tbody>
     <tr>
+      <td>5,0000</td>
       <td>5,0000</td>
       <td>−0,0180</td>
       <td>−1,7857</td>
@@ -259,6 +268,7 @@ display(Image(filename=str(arquivo),width=880))</pre></details>
 <h2 id="sec03">03 · Três maneiras de estimar o DiD</h2>
 <p><strong>2×2</strong> usa apenas a primeira adesão e duas semanas. <strong>TWFE</strong> estima por mínimos quadrados uma regressão do resultado em D com efeitos fixos de loja e semana. Retiramos as médias de loja e semana e somamos a média geral, procedimento equivalente às dummies neste painel balanceado.</p>
 <p><strong>Callaway e Sant’Anna (CS)</strong> calcula um ATT(g,t) para cada coorte e semana tratada contra as nunca tratadas. Implementamos o caso de painel sem covariáveis, com tendências paralelas incondicionais. A agregação simples pondera cada célula pelo tamanho da coorte. A coorte 2 entra três vezes e a 3 entra duas. A tabela mostra estimativas pontuais, sem inferência amostral.</p>
+<p><strong>Como ler a comparação.</strong> O ATT verdadeiro é +5 vendas em cada coorte e semana tratada. Compare-o com a coluna <strong>ATT estimado (vendas)</strong>. A coluna <strong>Estimativa via log (%)</strong> mostra 100 × [exp(β) − 1]. No cenário aditivo, a violação de tendências paralelas em log impede interpretar essa coluna como o ATT percentual.</p>
 
 <details><summary>Ver código Python · 5</summary><pre>def twfe(d, y):
     def residual(col):
@@ -283,27 +293,30 @@ def comparar(d):
     def estimar(y):
         return [contraste(d, 2, 2, y), twfe(d, y), a.peso @ a[y]]
     r = pd.DataFrame({&quot;Método&quot;:[&quot;DiD 2×2&quot;, &quot;TWFE&quot;, &quot;CS simples&quot;],
-                      &quot;Vendas&quot;:estimar(&quot;Y&quot;), &quot;β log&quot;:estimar(&quot;logY&quot;)})
+                      &quot;ATT estimado (vendas)&quot;:estimar(&quot;Y&quot;), &quot;β log&quot;:estimar(&quot;logY&quot;)})
     r[&quot;100β (%)&quot;] = 100*r[&quot;β log&quot;]
-    r[&quot;100(exp(β)−1) (%)&quot;] = percentual(r[&quot;β log&quot;])
+    r[&quot;Estimativa via log (%)&quot;] = percentual(r[&quot;β log&quot;])
     return r
 
 r = comparar(p)
+r.insert(1,&quot;ATT verdadeiro (vendas)&quot;,(p.Y-p.Y0)[p.D.eq(1)].mean())
 r.to_csv(saida / &quot;comparacao.csv&quot;, index=False)
 tabela(r, 4)</pre></details>
 <div><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>Método</th>
-      <th>Vendas</th>
+      <th>ATT verdadeiro (vendas)</th>
+      <th>ATT estimado (vendas)</th>
       <th>β log</th>
       <th>100β (%)</th>
-      <th>100(exp(β)−1) (%)</th>
+      <th>Estimativa via log (%)</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>DiD 2×2</td>
+      <td>5,0000</td>
       <td>5,0000</td>
       <td>−0,0180</td>
       <td>−1,8019</td>
@@ -312,12 +325,14 @@ tabela(r, 4)</pre></details>
     <tr>
       <td>TWFE</td>
       <td>5,0000</td>
+      <td>5,0000</td>
       <td>−0,0504</td>
       <td>−5,0356</td>
       <td>−4,9109</td>
     </tr>
     <tr>
       <td>CS simples</td>
+      <td>5,0000</td>
       <td>5,0000</td>
       <td>−0,0440</td>
       <td>−4,4042</td>
@@ -329,18 +344,20 @@ tabela(r, 4)</pre></details>
 <h3>Por dentro do CS</h3>
 
 <details><summary>Ver código Python · 6</summary><pre>a = cs(p)
-a.to_csv(saida / &quot;cs.csv&quot;, index=False)
-tabela(a, 4)</pre></details>
+por_celula = a.rename(columns={&quot;g&quot;:&quot;Coorte&quot;,&quot;t&quot;:&quot;Semana&quot;,&quot;n&quot;:&quot;Lojas&quot;,&quot;Y&quot;:&quot;ATT(g,t) estimado (vendas)&quot;,
+                              &quot;logY&quot;:&quot;β log&quot;,&quot;convertido (%)&quot;:&quot;Estimativa via log (%)&quot;})
+por_celula.to_csv(saida / &quot;cs.csv&quot;, index=False)
+tabela(por_celula, 4)</pre></details>
 <div><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
-      <th>g</th>
-      <th>t</th>
-      <th>n</th>
-      <th>Y</th>
-      <th>logY</th>
+      <th>Coorte</th>
+      <th>Semana</th>
+      <th>Lojas</th>
+      <th>ATT(g,t) estimado (vendas)</th>
+      <th>β log</th>
       <th>peso</th>
-      <th>convertido (%)</th>
+      <th>Estimativa via log (%)</th>
     </tr>
   </thead>
   <tbody>
@@ -414,7 +431,9 @@ tabela(a, 4)</pre></details>
 <p>Em um modelo <strong>log-lin com indicador binário</strong>, passar de D = 0 para D = 1 acrescenta β ao log previsto. Ao desfazer o log natural, o fator é exp(β). A variação percentual exata correspondente é <strong>100 × (exp(β) − 1)</strong>. Usar 100β é uma aproximação local.</p>
 
 <details><summary>Ver código Python · 8</summary><pre>q = painel(proporcional=True)
-s = comparar(q)
+s = comparar(q).rename(columns={&quot;ATT estimado (vendas)&quot;:&quot;DiD em nível (vendas)&quot;,
+                              &quot;Estimativa via log (%)&quot;:&quot;ATT estimado via log (%)&quot;})
+s.insert(4,&quot;ATT verdadeiro (%)&quot;,30.)
 s[&quot;Erro da aproximação (p.p.)&quot;] = s[&quot;100β (%)&quot;] - 30
 s.to_csv(saida / &quot;proporcional.csv&quot;, index=False)
 tabela(s, 4)</pre></details>
@@ -422,10 +441,11 @@ tabela(s, 4)</pre></details>
   <thead>
     <tr style="text-align: right;">
       <th>Método</th>
-      <th>Vendas</th>
+      <th>DiD em nível (vendas)</th>
       <th>β log</th>
       <th>100β (%)</th>
-      <th>100(exp(β)−1) (%)</th>
+      <th>ATT verdadeiro (%)</th>
+      <th>ATT estimado via log (%)</th>
       <th>Erro da aproximação (p.p.)</th>
     </tr>
   </thead>
@@ -436,6 +456,7 @@ tabela(s, 4)</pre></details>
       <td>0,2624</td>
       <td>26,2364</td>
       <td>30,0000</td>
+      <td>30,0000</td>
       <td>−3,7636</td>
     </tr>
     <tr>
@@ -444,6 +465,7 @@ tabela(s, 4)</pre></details>
       <td>0,2624</td>
       <td>26,2364</td>
       <td>30,0000</td>
+      <td>30,0000</td>
       <td>−3,7636</td>
     </tr>
     <tr>
@@ -451,6 +473,7 @@ tabela(s, 4)</pre></details>
       <td>103,2064</td>
       <td>0,2624</td>
       <td>26,2364</td>
+      <td>30,0000</td>
       <td>30,0000</td>
       <td>−3,7636</td>
     </tr>
@@ -470,16 +493,22 @@ tabela(s, 4)</pre></details>
         np.testing.assert_allclose(coef, twfe(d, y), atol=1e-10)
 assert len(a) == 5 and np.isclose(a.peso.sum(), 1)
 assert (p.loc[p.D == 1, &quot;Y&quot;] &gt; p.loc[p.D == 1, &quot;Y0&quot;]).all()
-np.testing.assert_allclose(r.Vendas, 5)
+np.testing.assert_allclose(r[&quot;ATT estimado (vendas)&quot;], 5)
 assert (r[&quot;β log&quot;] &lt; 0).all()
 np.testing.assert_allclose(percentual(b), 100*((225/210)/(120/110)-1))
-np.testing.assert_allclose(s[&quot;100(exp(β)−1) (%)&quot;], 30)
+np.testing.assert_allclose(s[&quot;ATT estimado via log (%)&quot;], 30)
 print(&quot;Verificações concluídas nos dois cenários.&quot;)</pre></details>
 <p>Verificações concluídas nos dois cenários.
 </p>
 <h2 id="sec06">06 · Monte Carlo 1 — O sinal muda mesmo com mais dados?</h2>
 <p>Repetimos o 2×2 da primeira adesão com <strong>2.000 amostras</strong> por tamanho. Multiplicamos cada venda esperada por um choque lognormal de média 1. O desvio padrão em log é 0,10. As lojas são independentes e a correlação dos choques em log entre semanas é 0,6.</p>
-<p>Nas próximas tabelas, <strong>viés</strong> é a média das estimativas menos o alvo. <strong>REQM</strong> é a raiz do erro quadrático médio. Ambos usam a unidade do alvo. <strong>Cobertura</strong> mede quantas vezes o intervalo nominal de 95% contém o alvo econômico. <strong>Inversão</strong> mede a frequência de sinal oposto a esse alvo. Quando o método estima outra quantidade, o erro inclui a distância entre os dois parâmetros. Com 2.000 repetições, o erro padrão de Monte Carlo de uma frequência é de no máximo 1,12 ponto percentual.</p>
+<h3>Como ler as tabelas de Monte Carlo</h3>
+<ul>
+<li><strong>ATT verdadeiro</strong> é o efeito conhecido na simulação. <strong>ATT estimado (média)</strong> é a média das 2.000 estimativas usadas para medir esse efeito. Quando a escala ou a agregação é inadequada, a estimativa pode convergir para outra quantidade.</li>
+<li><strong>Viés</strong> é a diferença entre essas duas colunas. A unidade é vendas para o ATT em vendas e pontos percentuais para o ATT em %.</li>
+<li><strong>MAPE (%)</strong> é a média dos erros percentuais absolutos. Para cada repetição calculamos 100 × |ATT estimado − ATT verdadeiro| / |ATT verdadeiro|. Só então tiramos a média. Estimar 27% quando o ATT é 30% representa um erro de 3 pontos percentuais e um erro relativo de 10%. O MAPE pode superar 100%, é sensível a efeitos próximos de zero e fica indefinido se o ATT verdadeiro for zero.</li>
+<li><strong>Cobertura</strong> é a frequência com que o intervalo de 95% contém o ATT verdadeiro. <strong>Inversão</strong> é a frequência de sinal oposto ao efeito verdadeiro. Com 2.000 repetições, o erro padrão de Monte Carlo de uma frequência é de no máximo 1,12 ponto percentual.</li>
+</ul>
 
 <details><summary>Ver código Python · 10</summary><pre>from scipy.special import hyp0f1
 from scipy.stats import t as student, norm, skew
@@ -489,16 +518,26 @@ rng = np.random.default_rng(20261214)
 z = norm.ppf(.975)
 registros = []
 
+def mape(verdadeiro, estimativas):
+    if verdadeiro == 0:
+        raise ValueError(&quot;MAPE indefinido para ATT verdadeiro igual a zero&quot;)
+    return 100 * np.mean(np.abs((np.asarray(estimativas) - verdadeiro) / verdadeiro))
+
+# Erros opostos se anulam no viés, mas ambos entram no MAPE.
+np.testing.assert_allclose(mape(30, [27, 33]), 10)
+np.testing.assert_allclose(mape(-5, [-6, -4]), 20)
+
 def medir(exp, n, metodo, alvo, est, lo, hi):
     assert est.shape == (R,) and np.isfinite([est, lo, hi]).all() and (lo &lt;= hi).all()
     erro = est - alvo
-    registros.append([exp, n, metodo, alvo, est.mean(), erro.mean(),
-                      np.sqrt(np.mean(erro**2)), 100*((lo &lt;= alvo) &amp; (alvo &lt;= hi)).mean(),
+    unidade = &quot;vendas&quot; if exp == 1 and metodo == &quot;Nível&quot; else &quot;%&quot;
+    registros.append([exp, n, metodo, unidade, alvo, est.mean(), erro.mean(),
+                      mape(alvo, est), 100*((lo &lt;= alvo) &amp; (alvo &lt;= hi)).mean(),
                       100*(est*alvo &lt; 0).mean()])
 
 def resumo(exp):
-    df = pd.DataFrame(registros, columns=[&quot;Experimento&quot;,&quot;Lojas/grupo&quot;,&quot;Método&quot;,&quot;Alvo&quot;,&quot;Média&quot;,
-                                         &quot;Viés&quot;,&quot;REQM&quot;,&quot;Cobertura %&quot;,&quot;Inversão %&quot;])
+    df = pd.DataFrame(registros, columns=[&quot;Experimento&quot;,&quot;Lojas/grupo&quot;,&quot;Método&quot;,&quot;Unidade do ATT&quot;,&quot;ATT verdadeiro&quot;,&quot;ATT estimado (média)&quot;,
+                                         &quot;Viés&quot;,&quot;MAPE (%)&quot;,&quot;Cobertura (%)&quot;,&quot;Inversão (%)&quot;])
     tabela(df.loc[df.Experimento == exp].drop(columns=&quot;Experimento&quot;), 3)
     return df
 
@@ -508,8 +547,8 @@ def choques(n, grupos, tempos, sigma, rho):
 
 for n in (20, 200):
     y = np.array([[210,225],[110,120]])[:,None,:] * np.exp(choques(n,2,2,.10,.6))
-    for nome, dados, alvo, f in [(&quot;Nível (vendas)&quot;, y, 5, lambda x:x),
-                                  (&quot;Log (%)&quot;, np.log(y), 100*5/220, percentual)]:
+    for nome, dados, alvo, f in [(&quot;Nível&quot;, y, 5, lambda x:x),
+                                  (&quot;Log&quot;, np.log(y), 100*5/220, percentual)]:
         delta = dados[...,1] - dados[...,0]
         beta = delta.mean(2) @ np.array([1,-1])
         ep = np.sqrt(delta.var(2, ddof=1).sum(1)/n)
@@ -521,58 +560,63 @@ del y, dados, delta</pre></details>
     <tr style="text-align: right;">
       <th>Lojas/grupo</th>
       <th>Método</th>
-      <th>Alvo</th>
-      <th>Média</th>
+      <th>Unidade do ATT</th>
+      <th>ATT verdadeiro</th>
+      <th>ATT estimado (média)</th>
       <th>Viés</th>
-      <th>REQM</th>
-      <th>Cobertura %</th>
-      <th>Inversão %</th>
+      <th>MAPE (%)</th>
+      <th>Cobertura (%)</th>
+      <th>Inversão (%)</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>20</td>
-      <td>Nível (vendas)</td>
+      <td>Nível</td>
+      <td>vendas</td>
       <td>5,000</td>
       <td>5,021</td>
       <td>0,021</td>
-      <td>5,062</td>
+      <td>80,807</td>
       <td>93,600</td>
       <td>16,550</td>
     </tr>
     <tr>
       <td>20</td>
-      <td>Log (%)</td>
+      <td>Log</td>
+      <td>%</td>
       <td>2,273</td>
       <td>−1,728</td>
       <td>−4,000</td>
-      <td>4,916</td>
+      <td>186,790</td>
       <td>68,900</td>
       <td>73,950</td>
     </tr>
     <tr>
       <td>200</td>
-      <td>Nível (vendas)</td>
+      <td>Nível</td>
+      <td>vendas</td>
       <td>5,000</td>
       <td>5,044</td>
       <td>0,044</td>
-      <td>1,582</td>
+      <td>24,921</td>
       <td>93,950</td>
       <td>0,100</td>
     </tr>
     <tr>
       <td>200</td>
-      <td>Log (%)</td>
+      <td>Log</td>
+      <td>%</td>
       <td>2,273</td>
       <td>−1,761</td>
       <td>−4,033</td>
-      <td>4,130</td>
+      <td>177,462</td>
       <td>0,550</td>
       <td>97,000</td>
     </tr>
   </tbody>
 </table></div>
-<p>A coluna em vendas tem como alvo +5 e a percentual, +2,27%. Os intervalos usam variações por loja, preservando a dependência temporal. Com mais lojas, a estimativa em log se concentra perto de −1,79%. A precisão maior torna o sinal errado mais frequente.</p>
+<p>Na primeira linha de cada tamanho amostral, o ATT verdadeiro é +5 vendas. Na segunda, o ATT verdadeiro é +2,27%. Os intervalos usam variações por loja, preservando a dependência temporal. Com mais lojas, a estimativa em log se concentra perto de −1,79%. A precisão maior torna o sinal errado mais frequente.</p>
 
 <h2 id="sec07">07 · Monte Carlo 2 — Kennedy, Giles e a incerteza da exponencial</h2>
 <p>Agora o modelo em log está correto. Estimamos a diferença de crescimento em log entre dois grupos com efeito β = ln(1,30). Cada loja contribui com uma variação independente, normal, de desvio padrão 0,6 nos dois grupos. É um DiD em primeiras diferenças com intercepto e indicador de grupo. O alvo é <strong>30%</strong>.</p>
@@ -614,7 +658,7 @@ for n in (6, 100):
     dist.append([n, skew(gd), *np.percentile(gd,[2.5,50,97.5]), 130*np.expm1(V/2)])
     assert abs(gd.mean()-30) &lt; 5*gd.std()/np.sqrt(R)
 resumo(2);
-distribuicao = pd.DataFrame(dist, columns=[&quot;Lojas/grupo&quot;,&quot;Assimetria Giles&quot;,&quot;P2,5&quot;,&quot;Mediana&quot;,&quot;P97,5&quot;,&quot;Viés teórico HP (p.p.)&quot;])
+distribuicao = pd.DataFrame(dist, columns=[&quot;Lojas/grupo&quot;,&quot;Assimetria Giles&quot;,&quot;P2,5 (%)&quot;,&quot;Mediana do ATT estimado (%)&quot;,&quot;P97,5 (%)&quot;,&quot;Viés teórico HP (p.p.)&quot;])
 tabela(distribuicao,3)
 distribuicao.to_csv(saida/&quot;giles.csv&quot;,index=False)</pre></details>
 <div><table class="dataframe">
@@ -622,92 +666,101 @@ distribuicao.to_csv(saida/&quot;giles.csv&quot;,index=False)</pre></details>
     <tr style="text-align: right;">
       <th>Lojas/grupo</th>
       <th>Método</th>
-      <th>Alvo</th>
-      <th>Média</th>
+      <th>Unidade do ATT</th>
+      <th>ATT verdadeiro</th>
+      <th>ATT estimado (média)</th>
       <th>Viés</th>
-      <th>REQM</th>
-      <th>Cobertura %</th>
-      <th>Inversão %</th>
+      <th>MAPE (%)</th>
+      <th>Cobertura (%)</th>
+      <th>Inversão (%)</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>6</td>
       <td>Linear</td>
+      <td>%</td>
       <td>30,000</td>
       <td>26,465</td>
       <td>−3,535</td>
-      <td>35,346</td>
+      <td>93,630</td>
       <td>95,150</td>
       <td>22,800</td>
     </tr>
     <tr>
       <td>6</td>
       <td>Halvorsen–Palmquist</td>
+      <td>%</td>
       <td>30,000</td>
       <td>38,643</td>
       <td>8,643</td>
-      <td>51,387</td>
+      <td>126,669</td>
       <td>94,650</td>
       <td>22,800</td>
     </tr>
     <tr>
       <td>6</td>
       <td>Kennedy</td>
+      <td>%</td>
       <td>30,000</td>
       <td>30,656</td>
       <td>0,656</td>
-      <td>47,902</td>
+      <td>121,890</td>
       <td>94,650</td>
       <td>27,850</td>
     </tr>
     <tr>
       <td>6</td>
       <td>Giles</td>
+      <td>%</td>
       <td>30,000</td>
       <td>30,610</td>
       <td>0,610</td>
-      <td>47,888</td>
+      <td>121,881</td>
       <td>91,600</td>
       <td>27,950</td>
     </tr>
     <tr>
       <td>100</td>
       <td>Linear</td>
+      <td>%</td>
       <td>30,000</td>
       <td>26,032</td>
       <td>−3,968</td>
-      <td>9,282</td>
+      <td>24,675</td>
       <td>92,250</td>
       <td>0,150</td>
     </tr>
     <tr>
       <td>100</td>
       <td>Halvorsen–Palmquist</td>
+      <td>%</td>
       <td>30,000</td>
       <td>30,191</td>
       <td>0,191</td>
-      <td>10,932</td>
+      <td>28,775</td>
       <td>95,100</td>
       <td>0,150</td>
     </tr>
     <tr>
       <td>100</td>
       <td>Kennedy</td>
+      <td>%</td>
       <td>30,000</td>
       <td>29,724</td>
       <td>−0,276</td>
-      <td>10,895</td>
+      <td>28,731</td>
       <td>95,100</td>
       <td>0,150</td>
     </tr>
     <tr>
       <td>100</td>
       <td>Giles</td>
+      <td>%</td>
       <td>30,000</td>
       <td>29,724</td>
       <td>−0,276</td>
-      <td>10,895</td>
+      <td>28,731</td>
       <td>94,500</td>
       <td>0,150</td>
     </tr>
@@ -718,9 +771,9 @@ distribuicao.to_csv(saida/&quot;giles.csv&quot;,index=False)</pre></details>
     <tr style="text-align: right;">
       <th>Lojas/grupo</th>
       <th>Assimetria Giles</th>
-      <th>P2,5</th>
-      <th>Mediana</th>
-      <th>P97,5</th>
+      <th>P2,5 (%)</th>
+      <th>Mediana do ATT estimado (%)</th>
+      <th>P97,5 (%)</th>
       <th>Viés teórico HP (p.p.)</th>
     </tr>
   </thead>
@@ -745,7 +798,7 @@ distribuicao.to_csv(saida/&quot;giles.csv&quot;,index=False)</pre></details>
 </table></div>
 <p>O viés teórico de Halvorsen–Palmquist é 130[exp(V/2) − 1] pontos percentuais. A correção de Giles elimina esse viés em esperança sob as hipóteses do experimento. A média de uma simulação finita ainda oscila. Os percentis da última tabela descrevem a distribuição entre amostras, enquanto cada intervalo bootstrap usa 999 reamostragens dentro de uma amostra.</p>
 <p><strong>Limite de aplicação.</strong> A prova depende da distribuição qui-quadrado e da independência acima. Substituir v por uma variância robusta agrupada por loja não garante o resultado exato. Por isso usamos inferência por loja nos demais experimentos.</p>
-<p>Com seis lojas por grupo, Giles e Kennedy ficaram próximos de 30% em média, mas ambos tiveram REQM de quase 48 pontos percentuais. O intervalo percentil de Giles cobriu o alvo em 91,6% das repetições. A correção do viés da média não garante precisão nem cobertura nominal em amostras pequenas.</p>
+<p>Com seis lojas por grupo, Giles e Kennedy ficaram próximos de 30% em média, mas o MAPE chegou a 121,88% para Giles e 121,89% para Kennedy. Em média, o erro absoluto de cada método superou o próprio ATT verdadeiro de 30%. O intervalo percentil de Giles cobriu o alvo em 91,6% das repetições. A correção do viés da média não garante precisão nem cobertura nominal em amostras pequenas.</p>
 
 <h2 id="sec08">08 · Monte Carlo 3 — Duas coortes, dois sinais</h2>
 <p>Na primeira semana de adesão, a coorte A perde 50% e a B ganha 80%. Com pesos iguais, a média dos percentuais é <strong>+15%</strong>. A média dos logs convertida dá <strong>−5,13%</strong>, pois a raiz quadrada de 0,50 × 1,80 é menor que 1. Mesmo estimativas perfeitas por coorte produzem essa diferença.</p>
@@ -784,52 +837,57 @@ del cres, trat, ctrl</pre></details>
     <tr style="text-align: right;">
       <th>Lojas/grupo</th>
       <th>Método</th>
-      <th>Alvo</th>
-      <th>Média</th>
+      <th>Unidade do ATT</th>
+      <th>ATT verdadeiro</th>
+      <th>ATT estimado (média)</th>
       <th>Viés</th>
-      <th>REQM</th>
-      <th>Cobertura %</th>
-      <th>Inversão %</th>
+      <th>MAPE (%)</th>
+      <th>Cobertura (%)</th>
+      <th>Inversão (%)</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>25</td>
       <td>Agregar antes</td>
+      <td>%</td>
       <td>15,000</td>
       <td>−5,308</td>
       <td>−20,308</td>
-      <td>20,512</td>
+      <td>135,387</td>
       <td>0,000</td>
       <td>96,000</td>
     </tr>
     <tr>
       <td>25</td>
       <td>Zeng</td>
+      <td>%</td>
       <td>15,000</td>
       <td>14,753</td>
       <td>−0,247</td>
-      <td>4,132</td>
+      <td>21,950</td>
       <td>94,300</td>
       <td>0,000</td>
     </tr>
     <tr>
       <td>150</td>
       <td>Agregar antes</td>
+      <td>%</td>
       <td>15,000</td>
       <td>−5,130</td>
       <td>−20,130</td>
-      <td>20,166</td>
+      <td>134,202</td>
       <td>0,000</td>
       <td>100,000</td>
     </tr>
     <tr>
       <td>150</td>
       <td>Zeng</td>
+      <td>%</td>
       <td>15,000</td>
       <td>15,025</td>
       <td>0,025</td>
-      <td>1,746</td>
+      <td>9,227</td>
       <td>94,200</td>
       <td>0,000</td>
     </tr>
@@ -901,74 +959,83 @@ for i in range(5):
     np.testing.assert_allclose(ajuste.x[-1], bp[i], atol=1e-8)
 mc = resumo(4)
 mc.to_csv(saida/&quot;monte_carlo.csv&quot;,index=False)
-assert len(mc)==21 and mc[&quot;Cobertura %&quot;].between(0,100).all()</pre></details>
+assert len(mc)==21 and mc[&quot;Cobertura (%)&quot;].between(0,100).all()
+assert mc[&quot;MAPE (%)&quot;].ge(0).all()
+np.testing.assert_allclose(mc[&quot;ATT estimado (média)&quot;]-mc[&quot;ATT verdadeiro&quot;],mc[&quot;Viés&quot;],atol=1e-12)
+</pre></details>
 <div><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>Lojas/grupo</th>
       <th>Método</th>
-      <th>Alvo</th>
-      <th>Média</th>
+      <th>Unidade do ATT</th>
+      <th>ATT verdadeiro</th>
+      <th>ATT estimado (média)</th>
       <th>Viés</th>
-      <th>REQM</th>
-      <th>Cobertura %</th>
-      <th>Inversão %</th>
+      <th>MAPE (%)</th>
+      <th>Cobertura (%)</th>
+      <th>Inversão (%)</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>60</td>
       <td>2×2</td>
+      <td>%</td>
       <td>30,000</td>
       <td>30,203</td>
       <td>0,203</td>
-      <td>6,391</td>
+      <td>16,892</td>
       <td>94,150</td>
       <td>0,000</td>
     </tr>
     <tr>
       <td>60</td>
       <td>CS</td>
+      <td>%</td>
       <td>30,000</td>
       <td>30,251</td>
       <td>0,251</td>
-      <td>5,121</td>
+      <td>13,426</td>
       <td>94,450</td>
       <td>0,000</td>
     </tr>
     <tr>
       <td>60</td>
       <td>TWFE</td>
+      <td>%</td>
       <td>30,000</td>
       <td>30,193</td>
       <td>0,193</td>
-      <td>4,262</td>
+      <td>11,202</td>
       <td>94,200</td>
       <td>0,000</td>
     </tr>
     <tr>
       <td>60</td>
       <td>TWFE sem correlação</td>
+      <td>%</td>
       <td>30,000</td>
       <td>30,193</td>
       <td>0,193</td>
-      <td>4,262</td>
+      <td>11,202</td>
       <td>99,150</td>
       <td>0,000</td>
     </tr>
     <tr>
       <td>60</td>
       <td>PPML</td>
+      <td>%</td>
       <td>30,000</td>
       <td>30,164</td>
       <td>0,164</td>
-      <td>4,167</td>
+      <td>11,068</td>
       <td>95,400</td>
       <td>0,000</td>
     </tr>
   </tbody>
 </table></div>
-<p>Os quatro métodos ficaram entre 30,16% e 30,26% em média. O PPML apresentou o menor REQM observado (4,17 pontos percentuais), próximo ao TWFE (4,26). Essa diferença em um único desenho não estabelece superioridade geral.</p>
+<p>Os quatro métodos ficaram entre 30,16% e 30,26% em média. Para o ATT verdadeiro de 30%, o MAPE foi de 11,07% no PPML e 11,20% no TWFE. No PPML, isso equivale a um erro absoluto médio de 3,32 pontos percentuais. A proximidade entre os efeitos estimados em média pode esconder diferenças de precisão.</p>
 <p>A linha de TWFE sem correlação mantém as estimativas pontuais. Apenas a incerteza muda. Neste desenho, choques persistentes tendem a se cancelar nas diferenças. Ignorar a dependência pode alargar os intervalos. A direção do erro depende do desenho.</p>
 <p>O PPML modela diretamente a média das vendas e admite observações com zero, embora o exercício use apenas valores positivos para permitir a comparação com log. Com efeitos heterogêneos, um único coeficiente comum pode deixar de representar o efeito médio desejado.</p>
 
@@ -1164,7 +1231,7 @@ eventos.to_csv(saida/&quot;eventos.csv&quot;,index=False)</pre></details>
         frequencias.append([n,*(100*somas/2000)])
     return pd.DataFrame(frequencias,columns=[&quot;Lojas/grupo&quot;,&quot;Wald nível&quot;,&quot;Wald log&quot;,
         &quot;Equiv. nível&quot;,&quot;Equiv. log&quot;,&quot;Ambos p ≥ 0,05&quot;,&quot;Ambos e sinais +/−&quot;]), pd.DataFrame(
-        [exemplo],columns=[&quot;Lojas/grupo&quot;,&quot;Repetição&quot;,&quot;p nível&quot;,&quot;p log&quot;,&quot;Vendas&quot;,&quot;Log convertido (%)&quot;,&quot;TOST nível&quot;,&quot;TOST log&quot;])
+        [exemplo],columns=[&quot;Lojas/grupo&quot;,&quot;Repetição&quot;,&quot;p nível&quot;,&quot;p log&quot;,&quot;ATT estimado (vendas)&quot;,&quot;Estimativa via log (%)&quot;,&quot;TOST nível&quot;,&quot;TOST log&quot;])
 
 poder, caso = simular_poder()
 assert poder.iloc[:,1:].ge(0).all().all() and poder.iloc[:,1:].le(100).all().all()
@@ -1239,8 +1306,8 @@ caso.to_csv(saida/&quot;caso_selecionado.csv&quot;,index=False)</pre></details>
       <th>Repetição</th>
       <th>p nível</th>
       <th>p log</th>
-      <th>Vendas</th>
-      <th>Log convertido (%)</th>
+      <th>ATT estimado (vendas)</th>
+      <th>Estimativa via log (%)</th>
       <th>TOST nível</th>
       <th>TOST log</th>
     </tr>

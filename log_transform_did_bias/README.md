@@ -6,7 +6,9 @@ Uma rede fictícia testa um programa de fidelidade. Em 90 lojas acompanhadas por
 
 ## Resultados
 
-| Estimador | Efeito em vendas | Coeficiente em log | Variação convertida |
+O ATT é o efeito médio sobre as lojas tratadas. No cenário aditivo, o ATT verdadeiro é +5 vendas. A estimativa via log fica negativa porque o crescimento proporcional sem programa difere entre os grupos.
+
+| Estimador | ATT estimado (vendas) | Coeficiente em log | Estimativa via log (%) |
 |---|---:|---:|---:|
 | DiD 2×2 | +5 | −0,0180 | −1,79% |
 | TWFE | +5 | −0,0504 | −4,91% |
@@ -36,7 +38,7 @@ No exemplo determinístico, o 2×2 usa as semanas 1 e 2 e exclui a coorte tardia
 
 ## Quatro experimentos de Monte Carlo
 
-As seções 6 a 9 usam 2.000 repetições por configuração e semente 20261214. Execute as células em ordem para reproduzir os números. A [tabela de simulações](resultados/monte_carlo.csv) registra média, viés, raiz do erro quadrático médio, cobertura de intervalos de 95% e frequência de inversão do sinal. Compare erros apenas quando os alvos e as unidades coincidirem.
+As seções 6 a 9 usam 2.000 repetições por configuração e semente 20261214. Execute as células em ordem para reproduzir os números. A [tabela de simulações](resultados/monte_carlo.csv) registra ATT verdadeiro, ATT estimado (média das repetições), viés, MAPE (%), cobertura de intervalos de 95% e frequência de inversão do sinal. O MAPE é a média de 100 × |estimativa − ATT verdadeiro| / |ATT verdadeiro|, calculada sobre as repetições. É indefinido quando o ATT verdadeiro é zero. O viés é medido em vendas ou em pontos percentuais, conforme a unidade do ATT.
 
 | Experimento | Pergunta | Desenho |
 |---|---|---|

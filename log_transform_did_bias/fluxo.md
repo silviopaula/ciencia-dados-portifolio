@@ -36,7 +36,7 @@ flowchart TD
 | Decomposição | [cs.csv](resultados/cs.csv) | Contrastes por coorte e período e pesos de agregação |
 | Cenário proporcional | [proporcional.csv](resultados/proporcional.csv) | Conversão exata e erro de aproximação em pontos percentuais |
 | Distribuição de Giles | [giles.csv](resultados/giles.csv) | Assimetria, percentis e referência teórica para o viés de Halvorsen–Palmquist |
-| Monte Carlo | [monte_carlo.csv](resultados/monte_carlo.csv) | 21 combinações de método e desenho nos quatro experimentos |
+| Monte Carlo | [monte_carlo.csv](resultados/monte_carlo.csv) | ATT verdadeiro, ATT estimado médio, viés, MAPE (%), cobertura e inversão em 21 configurações |
 | Estudo de evento | [Figura](resultados/estudo_evento.png) e [coeficientes](resultados/eventos.csv) | Eventos −3 e −2 antes da adesão e 0 e 1 após a entrada, referência −1 |
 | Pré-tendências | [Testes](resultados/testes_pre.csv) | Wald conjunto e equivalência TOST |
 | Poder | [Frequências](resultados/poder.csv) e [caso selecionado](resultados/caso_selecionado.csv) | 2.000 repetições em cada um de cinco tamanhos |

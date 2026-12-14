@@ -29,7 +29,12 @@ div{overflow:auto;margin:18px 0}
 table{width:100%;border-collapse:collapse;background:white;font-variant-numeric:tabular-nums;font-size:15px}
 td,th{padding:12px;text-align:right;white-space:nowrap;border-bottom:1px solid #d6dfdf}
 td:first-child,th:first-child{text-align:left}
-th{background:#163849;color:white}
+th{background:#163849;color:white;white-space:normal;line-height:1.3}
+td,th{padding:10px 7px;font-size:14px}
+td{white-space:normal}
+td:nth-child(3){min-width:75px}
+table:has(th:nth-child(9)) td:nth-child(6){font-weight:700;color:#00665e;background:#e2f3ee}
+table:has(th:nth-child(9)) td:nth-child(8){font-weight:700}
 tr:nth-child(even){background:#eef4f3}
 figure{margin:30px 0;padding:16px;background:#153647;color:white;border-radius:12px}
 svg{display:block;width:100%;font:bold 17px system-ui}
