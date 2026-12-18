@@ -1,0 +1,200 @@
+Holdout aleatório|Vale a pena habilitar a campanha para toda a base?|Pessoas|Sorteio;Pode receber;Compra?|Sorteio;Campanha bloqueada;Compra?
+Uma loja sorteia clientes antes da campanha. Parte pode receber anúncios e parte fica de fora. Conte as compras de todos os sorteados, incluindo quem nunca abriu o aplicativo.
+É uma boa primeira escolha para decidir se a campanha deve rodar. Preserva a comparação mesmo com baixa entrega, mas reservar clientes pode custar vendas e exigir uma amostra grande.
+Se poucos clientes recebem anúncios, o ganho médio fica pequeno. Troca de dispositivo, outras contas e vazamento para o controle reduzem o contraste. Medir compras só após cliques favorece o tratamento.
+A consultoria inclui quem recebeu zero impressões? Peça a contagem por braço desde o sorteio, a exposição no controle e a conciliação de compras com o CRM.
+Suspenda a conclusão se a análise retirar os não expostos apenas do tratamento. Solicite o resultado por alocação original.
+ITT = média dos sorteados para a campanha − média dos controles. A atribuição aleatória sustenta o contraste. Agrupe a incerteza pela unidade sorteada.
+meta|A Meta descreve sorteio em grupos de teste e controle no Conversion Lift. Confirme como o estudo proposto trata alcance e elegibilidade.
+Ghost Bids|O que muda para quem teve chance de entrar no leilão?|Leilão|Oportunidade;Lance enviado;Pode perder|Oportunidade;Lance registrado;Envio bloqueado
+A loja quer estudar quem acessou uma página com espaço para publicidade. A plataforma registra se faria uma oferta pelo espaço também no controle, antes de saber o vencedor.
+Pode retirar da análise clientes sem oportunidade e melhorar a precisão. Inclui quem perderia a disputa. É útil quando o sistema observa a decisão de ofertar, mas não a entrega contrafactual.
+Uma oportunidade de lance pode valer pouco em um leilão muito competitivo. Se a campanha muda a atividade futura ou o saldo disponível, o conjunto de oportunidades pode mudar entre os braços.
+Em que instante nasce o registro? Peça o diagrama do leilão, taxas de oportunidade, vitória e renderização por braço quando observáveis, além de uma amostra anonimizada dos eventos.
+Recuse a leitura como efeito por impressão se a única evidência for o registro de um lance. Prefira o holdout para a decisão sobre toda a base.
+Defina o estrato por cliente e janela antes da análise. Para interpretar o contraste nesse estrato, a existência da oportunidade precisa ser comparável sob as duas políticas.
+yahoo|A Yahoo Research publicou um desenho com ghost bidding e correspondência de lances. A definição desta ficha é a versão operacional usada no exercício.
+Ghost Ads|O que a campanha muda entre os clientes que receberiam o anúncio?|Leilão|Leilão;Entrega decidida¹;Exibe campanha|Leilão;Entrega decidida¹;Suprime e registra
+Imagine reservar um espaço publicitário. No controle, o sistema registra que a campanha ocuparia aquele espaço e a suprime. A comparação usa pessoas com essa oportunidade de entrega nos dois grupos.
+Pode ganhar precisão quando muitos elegíveis nunca receberiam mídia. Serve para estudar o público alcançável. Para definir a verba total, peça também o impacto na base inteira.
+A supressão pode mudar o anúncio substituto, o preço, o orçamento restante e os leilões seguintes. Uma vitória tampouco garante que o anúncio carregaria ou seria visto. O fornecedor precisa definir o evento.
+Mostrem um exemplo de registro fantasma e a sequência de decisões. Como validaram o que teria sido entregue? Peça testes de equilíbrio, tratamento da verba suprimida e reconciliação com o ITT.
+Se o fornecedor só consegue observar os expostos reais e seleciona controles por semelhança, a evidência é insuficiente para chamar o contraste de Ghost Ads randomizado.
+¹ Aqui a decisão de entrega é observada pelo motor antes da supressão. A validade exige que o estrato seja o mesmo sob os dois braços. Um modelo de previsão exige validação adicional.
+ghost|Johnson, Lewis e Nubbemeyer descrevem Ghost Ads e sua variante predita. A aplicação documentada na rede do Google merece a distinção da ficha seguinte.
+Predicted Ghost Ads|Um modelo consegue identificar um público mais informativo?|Leilão|Dados prévios;Escore alto;Campanha ativa|Dados prévios;Escore alto;Controle
+Quando a plataforma não observa com certeza a impressão que ocorreria, pode estimar essa chance. No exercício, o mesmo modelo seleciona prováveis destinatários nos dois braços.
+Pode concentrar a análise em clientes com maior chance de exposição. É útil quando a previsão funciona fora da amostra e o limiar foi escolhido antes de olhar as vendas.
+O modelo pode deixar de fora clientes influenciados pela campanha e incluir pessoas sem exposição. Uma boa média de acertos pode esconder erros graves em públicos menores. Mudanças de leilão degradam a previsão.
+Com quais dados e datas o modelo aprendeu? Peça validação fora da amostra, calibração, precisão, sensibilidade, taxa selecionada e os resultados com diferentes limiares pré-definidos.
+Se o fornecedor usou compras posteriores ou o braço do teste para selecionar clientes, peça uma nova análise. Exija o ITT geral antes de extrapolar.
+A proxy deste laboratório estima o ITT no estrato predito. Recuperar efeitos entre realmente expostos requer identificação adicional. A metodologia original tem etapas próprias de estimação.
+gdn|Há aplicação publicada de Predicted Ghost Ads na Google Display Network. Isso não estabelece como cada produto Google Ads opera hoje.
+Anúncio placebo · PSA|A marca vende mais do que outra mensagem no mesmo espaço?|Leilão|Espaço comprado;Anúncio da loja;Compras|Espaço comprado;Mensagem social;Compras
+Em vez de deixar um espaço vazio, a empresa compra mídia para os dois grupos. Um vê o anúncio da loja. O outro vê, por exemplo, uma campanha de doação.
+Ajuda a manter um evento de impressão observável nos dois braços. Pode ser uma alternativa quando é viável pagar pelo controle e os anúncios têm entrega semelhante.
+O placebo custa dinheiro e pode mudar humor, atenção ou comportamento. Plataformas podem cobrar preços diferentes e otimizar a entrega por criativo. Ambos podem ocupar o lugar de outro anunciante.
+Qual foi a mensagem e quanto custou? Peça frequência, preço, posição e distribuição de públicos por braço. Se possível, inclua um terceiro grupo sem compra de mídia.
+Se o placebo tiver efeito próprio, limite a conclusão a marca versus placebo. Para estimar desligamento da mídia, exija uma referência sem campanha.
+O contraste é E[Y(marca)] − E[Y(placebo)]. Interpretá-lo como efeito absoluto exige equivalência do placebo com a política de referência e entrega comparável.
+psa|Um estudo de campo no Yahoo! documenta anúncios de instituições beneficentes como controle. É um precedente de pesquisa.
+Duplo-cego pós-leilão|É possível impedir que o sistema escolha grupos de qualidade diferente?|Leilão|Lance cego;Vitória;Libera anúncio|Lance cego;Vitória;Bloqueia anúncio
+O mecanismo decide se disputa o espaço sem consultar o grupo do usuário. Só depois da decisão de leilão aplica a regra de exibir ou suprimir a campanha.
+Útil quando o algoritmo poderia favorecer um braço antes da disputa. Pode coexistir com Ghost Ads. O momento do bloqueio e a população analisada são decisões separadas.
+O sistema ainda pode descobrir o grupo por sinais indiretos. Se aprende com cliques apenas do tratamento, a política de amanhã pode divergir. Há custos de integração, substituição e auditoria.
+Quem conhece o braço em cada etapa? Peça a trilha de decisão, o tratamento de gastos fictícios e o teste de igualdade dos lances antes do bloqueio.
+Se o mecanismo de lance conhece o grupo e muda a estratégia antes da disputa, a alegação de cegamento precisa ser revista.
+O cegamento é um mecanismo de implementação. Especifique se o alvo é toda a população ou o estrato vencedor. No modelo estático do exercício, o efeito populacional coincide com o holdout.
+yahoo|Barajas e Bhamidipati, da Yahoo Research, publicaram um experimento pós-leilão com cegamento e identificação de impressões fantasma.
+Head-to-head · A/B|Qual das duas campanhas devo escolher?|Oferta|Mesmo público;Campanha A;Compras A|Mesmo público;Campanha B;Compras B
+A loja sorteia clientes para ver uma mensagem de frete grátis ou uma mensagem de desconto. Todos entram em alguma política de oferta.
+Responde diretamente à escolha entre A e B. Concentra a amostra nessa decisão. É adequado se a empresa já decidiu manter a verba e quer escolher a execução.
+A vencedora pode gerar menos lucro do que ficar sem campanha. Alterar incentivo, público e criativo de uma vez impede atribuir o ganho a uma única mudança.
+O que exatamente difere entre as ofertas? Peça custo por pedido, margem após incentivo, distribuição da entrega e a definição prévia de sucesso.
+Se o argumento for que B justifica todo o orçamento por vencer A, peça um grupo sem mídia. Para testar apenas a linguagem, iguale o valor econômico das ofertas.
+O efeito é B − A. Para lift relativo, o denominador é a média sob A. Se o sorteio é por usuário, cliques repetidos desse usuário não são observações independentes.
+ads|O Google Ads permite comparar uma campanha original com uma variante por divisão de tráfego ou orçamento. A unidade de divisão depende da configuração.
+Multicélula|Cada campanha supera a ausência de mídia? Qual vence a outra?|Oferta|Controle;Campanha A;Campanha B|Referência;A menos zero;B menos zero
+Uma parcela da audiência fica sem nenhuma das campanhas. Outras duas recebem A ou B. O mesmo teste compara cada versão com o controle e compara as duas entre si.
+Útil para decidir simultaneamente se vale investir e qual ação executar. Compartilhar o controle economiza audiência, embora cada nova versão reduza a amostra disponível por célula.
+Entre muitas comparações, uma diferença grande pode surgir por acaso. O controle comum correlaciona os contrastes. Otimizar o orçamento entre grupos durante o teste pode comprometer o plano.
+Quais comparações foram definidas antes do início? Peça tamanho por célula, controle de falsos positivos e intervalos para B menos A, além dos dois efeitos contra zero.
+Se a melhor versão foi escolhida depois de dezenas de cortes, trate o achado como exploratório. Confirme em nova amostra antes de escalar.
+Com controle comum, B − A = (B − 0) − (A − 0). Teste a diferença diretamente. O relatório usa Bonferroni para os três contrastes e registra a covariância dos erros.
+cells|A documentação histórica da API de Lift da Meta descreve estudos com várias células. O arranjo de controles pode diferir deste exemplo.
+Fatorial 2 × 2|Mídia e cupom funcionam melhor juntos?|Oferta|Sem anúncio;Só controle;Só cupom|Com anúncio;Só mídia;Mídia + cupom
+O sorteio cria quatro combinações. Compare o ganho de acrescentar mídia quando já há cupom com o ganho de acrescentá-la quando não há cupom.
+Separa o ganho médio de cada ação do ganho extra da combinação. Ajuda a descobrir se vale financiar duas intervenções ou se uma substitui a outra.
+A interação costuma exigir mais amostra. Clientes podem compartilhar cupons. Comparar só quem resgatou seleciona pessoas com maior intenção de compra. Mais pedidos podem esconder menor margem.
+Peça as quatro médias, o custo dos descontos e o intervalo da interação. O cupom estava realmente disponível em todos os braços previstos? O código era transferível?
+Se uma das quatro combinações falta, recuse a conclusão de sinergia baseada apenas no desempenho do pacote. Verifique também a margem incremental.
+A interação aditiva é média de ambos − média só de mídia − média só de cupom + média do controle. A análise segue a oferta sorteada, inclusive sem resgate.
+lab|Exemplo de desenho fatorial no laboratório. O exemplo de varejo é ilustrativo.
+Holdout global|Quanto vale o conjunto de campanhas ao longo do tempo?|Pessoas|Mês 1 · busca;Mês 2 · vídeo;Mês 3 · CRM|Bloqueia busca;Bloqueia vídeo;Bloqueia CRM
+Um grupo permanente fica de fora das ações incluídas no teste. O restante recebe a combinação habitual. A empresa acompanha compras durante o mesmo horizonte.
+Mede o valor conjunto e captura sobreposição de canais. Ajuda a avaliar um portfólio quando a soma das vendas atribuídas a cada mídia excede as vendas da empresa.
+Manter clientes sem ações por meses tem custo de oportunidade. Novos dispositivos e canais fora do bloqueio geram vazamento. A composição pode mudar com abandono e novas entradas.
+Peça a lista exata dos canais, a regra para novos clientes e a auditoria de exposições no controle mês a mês. Como o fornecedor lida com identidades duplicadas?
+Se só um canal foi bloqueado, restrinja a conclusão a esse canal dentro do restante da estratégia. Evite repartir o ganho total entre canais sem novos contrastes.
+Compare o resultado acumulado por unidade originalmente atribuída. Uma exclusão persistente é diferente de sortear controles independentes a cada campanha.
+uber|A Uber descreve um holdout universal para medir o efeito de experimentos em um domínio. O uso multicanal aqui é uma analogia.
+Lances randomizados|Vale oferecer mais por espaço publicitário?|Leilão|Cliente sorteado;Lance × 0,7;Entrega e custo|Cliente sorteado;Lance × 1,3;Entrega e custo
+Antes da disputa, a plataforma sorteia multiplicadores de lance. A campanha pode alcançar pessoas diferentes, pagar outro preço ou aparecer em posições melhores.
+Mostra o retorno de mudar a política de compra. É útil para otimizar lances quando aumentar o orçamento total não garante que os anúncios vençam mais disputas.
+Um lance maior pode elevar o preço sem mudar a entrega. Pode alterar posição, frequência e perfil do inventário. Se a verba for única, um grupo pode esgotá-la antes do outro.
+Peça o aumento efetivo de alcance, a distribuição de frequência, o custo incremental e as regras de orçamento. A mudança no lance realmente gerou exposição adicional?
+Se a entrega quase não mudou, rejeite razões de efeito por impressão adicional. Analise o impacto da política de lance e seu custo diretamente.
+O ITT é o contraste entre multiplicadores. Para usar o lance como instrumento, a mudança precisa ser relevante e afetar vendas somente pela exposição definida, sob hipóteses adicionais.
+ads|Google Ads documenta testes de configurações de campanha. O sorteio individual de multiplicadores desta ficha é uma hipótese do simulador.
+Geo RCT|Quanto uma campanha regional acrescenta às vendas?|Regiões|Região A;Mídia ativa;Vendas locais|Região B;Sem campanha;Vendas locais
+Uma rede de lojas sorteia cidades para receber mídia. Nas demais, mantém a referência. Mede vendas regionais, inclusive as que ocorreram fora do site.
+Ajuda quando é difícil ligar pessoas a impressões ou quando o tratamento é coletivo, como rádio ou mídia exterior. Pode combinar vendas físicas e digitais.
+O número de regiões limita a precisão. Clientes viajam entre cidades, campanhas atravessam fronteiras e uma grande praça pode dominar o resultado. Milhões de pedidos não criam milhões de sorteios.
+Peça o mapa de cobertura, o número de regiões independentes, a análise sem a maior cidade e o poder com dados históricos. Os pesos refletem população ou peso igual por praça?
+Se a consultoria calcula a incerteza como se cada cliente fosse sorteado individualmente, peça uma nova análise regional antes de decidir.
+A unidade de inferência é a região ou o bloco sorteado. Defina previamente se o efeito representa a região média ou o consumidor médio. O laboratório dá peso igual às regiões.
+geo|O Google publicou estudos de eficácia publicitária com divisão geográfica de mercados.
+Mercados pareados|Como comparar praças com históricos muito diferentes?|Regiões|Par 1 · A e B;Sorteia A;B é referência|Par 2 · C e D;Sorteia D;C é referência
+A rede procura cidades com comportamento semelhante antes da campanha. Em cada dupla, sorteia uma cidade para receber mídia. A outra serve de comparação.
+Pode reduzir ruído causado por diferenças permanentes de escala e sazonalidade. O pareamento também permite desenhar testes com restrições operacionais.
+Históricos parecidos podem divergir por abertura de loja, feriado ou concorrência. Escolher as cidades de maior potencial para tratamento reintroduz seleção mesmo em pares semelhantes.
+Quais dados determinaram os pares e quando o plano foi fechado? Peça ajuste em semanas reservadas para validação, lista de eventos locais e comprovação do sorteio.
+Se os pares mudaram depois de observadas as vendas, exija validação independente. Sem sorteio, trate o achado como dependente de hipóteses sobre tendências.
+Com um tratado por par, calcule diferenças dentro da dupla e a incerteza entre pares. Pareamento sem sorteio exige um modelo contrafactual defensável.
+match|O Google Research publicou uma abordagem de mercados pareados com regressão temporal. O exercício usa uma versão simples com sorteio dentro dos pares.
+Go-dark · desligamento|O que perdemos se interrompermos uma campanha existente?|Regiões|Antes · ligada;Durante · pausa;Após · medir|Antes · ligada;Durante · ligada;Após · medir
+Uma empresa que já anuncia em todas as praças desliga a campanha em algumas. Compara a evolução das vendas com a das praças que mantiveram a mídia.
+Ajuda a avaliar cortes em uma operação madura. Parte da situação atual, o que costuma ser mais relevante para uma revisão de despesas do que simular um lançamento.
+A lembrança da marca pode sustentar vendas durante a pausa. Desligar e religar pode mudar o aprendizado do algoritmo. Uma pausa curta pode subestimar perdas de longo prazo.
+Peça o histórico de mídia antes da pausa, a prova de supressão, o destino da verba e as vendas após a retomada. Qual prazo de persistência foi considerado?
+Se as regiões já estavam sem mídia, não houve desligamento. Se o orçamento migrou para as regiões de comparação, peça outro contraste ou modelo que incorpore a realocação.
+O efeito é desligar menos manter. Uma queda de vendas aparece com sinal negativo. O denominador do lift é o resultado esperado com mídia mantida.
+geo|O desenho usa a lógica dos experimentos geográficos. A pausa descrita é um exemplo do laboratório, sem atribuição a um produto específico.
+Heavy-up · expansão|O próximo aumento de investimento se paga?|Regiões|Base · 100;Teste · 130;Vendas novas?|Base · 100;Mantém · 100;Referência
+A operação já está ativa. Em algumas praças a empresa eleva o lance em 30%. Nas demais mantém a configuração. Os números do diagrama são índices de lance.
+Estima o valor de uma expansão próxima ao nível atual. Ajuda a decidir o destino da próxima parcela do orçamento quando há sinais de saturação.
+Um aumento no lance pode encarecer as mesmas impressões. A verba pode nem ser entregue. O ganho observado em uma faixa de investimento pode desaparecer em outra.
+Peça gasto efetivo, alcance adicional, frequência, receita líquida e margem. Quanto da verba aumentou preços e quanto comprou novas oportunidades?
+Se o fornecedor dividir a receita incremental pelo gasto total e chamar o resultado de retorno marginal, peça a conta com a diferença de gasto e seu intervalo.
+iROAS = receita incremental / gasto incremental. Quando a diferença de gasto se aproxima de zero, apresente os dois componentes e evite a razão instável.
+geo|Aplicação de variação regional de intensidade. O índice de lance é uma simplificação do exercício.
+Heavy-down · redução|Quanto podemos economizar sem uma perda comercial relevante?|Regiões|Base · 100;Teste · 70;Mede perda|Base · 100;Mantém · 100;Referência
+A empresa reduz a intensidade em parte das praças e mede a economia, a mudança de pedidos e a margem. No desenho ilustrado, o índice de lance passa de 100 para 70.
+Testa uma redução parcial sem retirar toda a mídia. É adequado quando o risco de um desligamento completo é alto e existe um limite para a perda aceitável.
+A entrega pode cair primeiro em segmentos pouco rentáveis. Uma redução maior atingiria outros clientes. Um teste impreciso pode deixar passar uma perda relevante.
+Qual queda máxima seria tolerável? Peça o limite definido antes da coleta, o intervalo de confiança da perda e a economia efetivamente realizada.
+Se o intervalo ainda admitir perda acima da tolerância, a ausência de significância não autoriza declarar o corte seguro. Prolongue ou redimensione o teste.
+O contraste é reduzir menos manter. Para demonstrar não inferioridade, compare o limite inferior do efeito com a margem negativa de perda tolerada definida previamente.
+geo|Exemplo de decisão regional de corte parcial. O mecanismo específico pertence ao laboratório.
+Fatorial por região|Mídia local e promoção na loja se reforçam?|Regiões|Sem mídia;Praça A · base;Praça B · oferta|Com mídia;Praça C · mídia;Praça D · ambas
+Em vez de variar a oferta por cliente, a rede sorteia praças para quatro combinações de mídia e promoção. Os nomes no esquema representam grupos de cidades.
+É útil quando o preço aparece na vitrine e a campanha cobre a cidade inteira. Mede se a promoção muda o efeito da mídia em condições operacionais reais.
+Dividir poucas cidades em quatro células reduz muito o poder para interação. Diferenças de estoque, concorrência e execução local podem dominar a comparação.
+Peça o número de regiões por combinação, a validação dos descontos em caixa e o poder para detectar sinergia. Houve faltas de produto concentradas em algum braço?
+Uma única cidade por combinação não sustenta a inferência usual entre regiões. Se faltarem praças, priorize um contraste binário ou amplie o teste.
+Estime a diferença entre o ganho de mídia com e sem promoção, com incerteza por região. Declare como os tamanhos das praças entram no cálculo.
+lab|Combinação ilustrativa de randomização regional e desenho fatorial.
+Switchback · alternância|Como testar uma política quando todos compartilham o mesmo serviço?|Tempo|Zona A;Política A;Política B|Zona B;Política B;Política A
+Em uma zona de entrega, todos os pedidos usam a mesma regra durante um bloco de tempo. Depois a regra muda segundo um calendário sorteado. Outra zona segue uma sequência diferente.
+Reduz o conflito entre usuários simultâneos que disputam entregadores ou estoque. Permite observar cada mercado sob mais de uma política.
+Uma fila criada no primeiro bloco pode continuar no seguinte. Alternar sempre nos mesmos horários confunde tratamento com hora de pico. Blocos longos reduzem o número de sorteios.
+Quanto tempo dura o efeito anterior? Peça calendário, regra de sorteio, duração dos blocos e resultados excluindo a transição. O padrão muda em dias de maior demanda?
+Se a memória do sistema dura mais do que os blocos e a análise a ignora, rejeite a interpretação de efeito imediato. Amplie blocos ou modele o histórico.
+Compare políticas controlando região e calendário, com inferência que respeite as sequências. O laboratório usa defasagem com persistência conhecida, uma vantagem que pode faltar em produção.
+door|A DoorDash documentou testes por região e tempo em seu sistema de despacho. A aplicação a mídia deve considerar persistência publicitária.
+Saturação aleatória|Quem ficou sem oferta também foi afetado?|Rede|Grupo 1;20% recebem;80% sem oferta|Grupo 2;80% recebem;20% sem oferta
+A empresa sorteia grupos para taxas diferentes de distribuição e depois sorteia os beneficiários dentro de cada grupo. Também pode reservar grupos com ninguém ou todos tratados.
+Separa o efeito direto da oferta do efeito indireto sobre vizinhos. Um cupom pode provocar recomendações, filas ou falta de estoque que também alcançam os controles.
+A fronteira do grupo precisa acompanhar as interações reais. Se compradores de regiões diferentes compartilham códigos, os grupos deixam de ser independentes. Extremos não têm comparação interna.
+Como a rede de influência foi definida? Peça quantos grupos existem por taxa, a distribuição realizada e o resultado de não tratados em grupos com e sem circulação da oferta.
+Se a consultoria comparar tratados e controles dentro de uma região com 100% de tratamento, a comparação é impossível. Peça os três efeitos separados.
+Direto compara beneficiários e demais dentro da mesma taxa. Indireto compara não tratados entre taxas. Total compara cobertura integral com zero. Respeite os dois estágios de sorteio.
+sat|Baird e coautores descrevem desenhos de saturação com interferência. O uso de cupons nesta ficha é ilustrativo.
+Orçamento regional limitado|A campanha funciona dentro do teto que conseguimos pagar?|Regiões|Praça com mídia;Teto por dia;Entrega parcial|Praça controle;Sem campanha;Linha de base
+Um grupo de regiões recebe a campanha com um limite diário proporcional à população. O outro fica sem campanha. Ao acabar a verba, as próximas oportunidades são bloqueadas.
+Estuda o efeito de uma política com restrição realista. Evita projetar o retorno de uma simulação de entrega ilimitada sobre uma operação com caixa limitado.
+O limite pode excluir horários caros ou clientes tardios. Mudar a ordem de atendimento altera o público. Sobras e transferências entre cidades podem conectar os grupos.
+Peça curvas horárias de gasto, horários de esgotamento, pedidos após o corte e regra para saldos. O teto foi aplicado antes ou depois de escolher o público?
+Se o fornecedor usou as mesmas impressões de um cenário ilimitado e apenas reduziu o custo na planilha, descarte a projeção. Recalcule a entrega.
+O alvo é habilitar a política limitada versus ausência de campanha. Isole a verba entre regiões e use incerteza regional. O efeito de ampliar o teto exige outro braço.
+lab|A política com teto diário regional foi construída para este exercício.
+Budget split · verba dividida|O teste está roubando verba do próprio controle?|Leilão|Caixa comum;A consome mais;B perde espaço|Saldos isolados;A tem sua cota;B preserva cota
+Com um saldo único, a variante que gasta cedo pode deixar a outra sem recursos. Uma alternativa separa saldos proporcionais ao tráfego antes de iniciar o teste.
+Ajuda a reduzir a interferência provocada pelo orçamento. É particularmente útil em mercados em que compradores ou anunciantes competem pelo mesmo inventário.
+A divisão pode deixar verba ociosa e reduzir eficiência. Concorrentes, estoques e regras de aprendizado ainda podem conectar os braços. Dividir o dinheiro altera a própria operação.
+Peça a regra de divisão, a reconciliação diária de saldos, as sobras e as transferências. O que acontecerá quando todos voltarem a disputar um único orçamento?
+Se os braços usam o mesmo saldo sem modelar o efeito sobre o outro grupo, limite a conclusão ao ambiente misto do teste. Solicite uma validação de expansão.
+Separe o mecanismo de isolamento do contraste de interesse. No exercício, regiões com verba dividida entre campanhas são comparadas a regiões com caixa compartilhado.
+linkedin|O LinkedIn documentou budget-split testing em marketplace. A divisão entre campanhas simulada aqui ilustra o problema, com unidades diferentes.
+Randomização bilateral|O ganho de um vendedor é crescimento ou deslocamento de vendas?|Rede|Cliente tratado;Vendedor tratado;Venda promovida|Cliente controle;Outro vendedor;Estoque restante
+O marketplace sorteia compradores e vendedores separadamente. As duas linhas ilustram parte dos quatro cruzamentos. A promoção pode mudar a escolha de loja e consumir estoque de outras pessoas.
+Ajuda a investigar redistribuição entre vendedores. Diferencia o crescimento de uma célula do crescimento do mercado inteiro, sobretudo quando há capacidade limitada.
+Os compradores disputam os mesmos produtos. Um item vendido hoje desaparece de outras buscas. O efeito com parte do mercado tratada pode diferir do efeito após a expansão total.
+Peça vendas totais, perdas dos demais vendedores, rupturas, substituição entre produtos e os quatro grupos de alocação. Qual mercado independente sustenta os intervalos?
+Se o estudo mostra apenas o aumento dos vendedores promovidos, recuse a projeção para toda a plataforma. Peça evidência agregada ou um teste em mercados isolados.
+O contraste entre células 11 e 00 pode sofrer interferência. O laboratório compara essa estimativa com vendas realizadas sob duas políticas integrais e sinaliza a limitação de identificação.
+tsr|Johari e coautores estudam randomização bilateral em plataformas. Trata-se de referência metodológica, sem atribuição de adoção comercial.
+Throttling e variável instrumental|O sorteio de entrada no leilão ajuda a medir o efeito da exposição?|Leilão|Admissão sorteada;Pode disputar;Talvez receba|Admissão negada;Fora do leilão;Sem impressão
+Para controlar o ritmo de gasto, uma plataforma pode sortear quais oportunidades terão permissão de disputar o leilão. Conhecer as probabilidades permite comparar oportunidades sob condições semelhantes.
+Aproveita uma fonte de variação já presente na operação. Primeiro mede o efeito de permitir a disputa. Com hipóteses adicionais, pode estimar o efeito em quem só recebe mídia graças à admissão.
+O controle de gasto pode depender do horário, da demanda ou da propensão de compra. Se entrar no leilão muda preço ou concorrência por outro caminho, a interpretação por exposição fica ameaçada.
+Peça probabilidades registradas antes do sorteio, evidência de aleatoriedade condicional, variação efetiva de exposição e intervalo da razão. Há grupos quase sempre excluídos?
+Se não existe sorteio verificável ou se a admissão quase não altera a exposição, recuse a estimativa por impressão. Uma regra automática pode ser altamente seletiva.
+Wald = efeito da admissão nas compras / efeito da admissão na exposição. Exige relevância, exogeneidade, exclusão, monotonicidade e interferência controlada. O exemplo limita a dose a uma impressão.
+throt|Gui, Nair e Niu analisam a identificação causal por auction throttling. A regra de admissão e seus registros precisam ser validados para cada plataforma.
+Descontinuidade de regressão|Uma regra de elegibilidade permite avaliar a campanha sem sorteio?|Limiar|Nota 69,9;Abaixo de 70;Sem benefício|Nota 70,1;Acima de 70;Com benefício
+Uma loja libera uma oferta para quem alcança 70 pontos. Clientes logo abaixo e logo acima do corte podem ser muito semelhantes, salvo pela elegibilidade.
+Permite investigar uma regra existente sem mudar a operação. É especialmente útil para decidir se vale mover um pouco o limite da oferta.
+O efeito é local. Pessoas perto do corte podem reagir de forma diferente dos clientes de alta renda. Se a nota for manipulável ou liberar outros benefícios, o salto mistura efeitos.
+Peça a distribuição das notas, o gráfico das vendas dos dois lados, o equilíbrio de características anteriores e a estimativa em várias janelas próximas ao corte.
+Se no mesmo ponto mudam frete, crédito e publicidade, não aceite uma conclusão sobre publicidade isolada. Se houver manipulação, investigue a regra antes de usar o salto.
+Ajuste tendências locais de cada lado e estime a diferença no limiar. O exemplo de 70 pontos é didático. O laboratório usa um escore contínuo independente com corte em zero.
+lab|Exemplo hipotético de programa de relacionamento. O diagnóstico depende da regra específica da empresa.
+Controle sintético e GeoLift|Como prever as vendas que uma região teria sem a campanha?|Regiões|Praça tratada;Campanha;Vendas reais|Praças doadoras;Pesos pelo pré;Previsão sem mídia
+Para avaliar uma campanha em uma capital, combine outras regiões em uma referência que reproduza o histórico anterior da capital. Depois compare as trajetórias.
+Ajuda quando há poucas praças tratadas ou a escolha da região já está feita. Permite verificar visualmente se o modelo conseguia acompanhar o mercado antes da ação.
+Um encaixe histórico excelente pode ser fruto de ajuste excessivo. Um evento exclusivo da capital ou mídia nas regiões doadoras distorce a previsão. A escolha dos controles pode mudar o sinal.
+Peça pesos por região, previsão em semanas anteriores reservadas, testes com datas falsas e análise sem a doadora dominante. O marketing atingiu alguma das referências?
+Se o controle erra no período anterior reservado ou foi escolhido olhando vendas posteriores, suspenda a leitura causal. Refaça a seleção com dados anteriores e verifique estabilidade.
+O controle sintético pondera regiões. Synthetic DiD também pondera períodos. O exercício compara versões simplificadas, um filtro de nível local e preenchimento de matriz. As hipóteses variam.
+lift|GeoLift é um projeto aberto do ecossistema Meta para experimentos geográficos. O laboratório implementa comparações próprias e não reproduz o pacote completo.

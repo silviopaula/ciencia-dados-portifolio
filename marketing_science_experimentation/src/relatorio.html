@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Incrementalidade em marketing · Resultados do benchmark</title>
+<style>
+:root{--ink:#142e38;--muted:#53696e;--sea:#006e67;--light:#deefea;--line:#d8e1de;--paper:#f5f6f2;--coral:#ffae76}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,.wrap{width:min(1160px,92%);margin:auto}header{background:#102e39;color:#fff;padding:24px 0 40px}nav,.row,.options,.key{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{border-bottom:1px solid #ffffff36;padding-bottom:18px;font-size:14px}nav a{color:#fff;text-decoration:none;margin-left:20px}a:hover{text-decoration:underline}
+.tag,small{font:bold 12px/1.5 "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:1.5px}.tag{color:#95e2d1}small{color:var(--sea)}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em}h1{font-size:clamp(38px,5.3vw,72px);line-height:1.04;margin:30px 0 15px}h2{font-size:clamp(29px,3.2vw,43px);line-height:1.14;margin:6px 0 14px}h3{font-size:19px;line-height:1.25}
+header p{color:#d0dfdf;max-width:720px;font-size:18px}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;gap:12px}.stats div{border-left:1px solid #ffffff40;padding-left:18px;color:#c2d5d8;font-size:14px}.stats b{display:block;color:#fff;font:normal 33px Georgia}.stats div:first-child b{color:var(--coral)}
+section{margin:44px 0}.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:18px;margin-top:20px}.card,aside{background:white;border:1px solid var(--line);border-radius:15px;padding:clamp(16px,2.2vw,30px);min-width:0}aside{background:var(--light);border:none}aside strong{display:block;font:normal clamp(38px,4vw,56px) Georgia;color:var(--sea);margin:10px 0}
+.note,.legend,footer{color:var(--muted);font-size:14px}.legend{margin:14px 0}.note{margin-top:12px}button,select,input{font:inherit;font-size:14px;color:var(--ink);padding:10px 13px;border:1px solid #b9cbc6;border-radius:8px;background:white;max-width:100%}select,button{cursor:pointer}button:hover,button[aria-pressed=true],button.primary{background:var(--sea);color:white;border-color:var(--sea)}button.primary:hover{background:var(--ink)}
+.options{justify-content:flex-start;gap:6px}.chartrow{display:grid;grid-template-columns:100px 1fr 65px;align-items:center;gap:12px;margin:20px 0;font-size:14px}.chartrow b:last-child{text-align:right}.track{position:relative;height:24px;background:#f1f5f3;border-radius:4px}.track i{display:block;background:#72b5aa;height:100%;border-radius:4px}.track i.focus{background:var(--sea)}.whisker{position:absolute;top:11px;border-top:2px solid var(--ink)}.whisker:before,.whisker:after{content:"";position:absolute;height:11px;width:2px;top:-6px;background:var(--ink)}.whisker:after{right:0}
+.hr{border-top:1px solid #b3d5cc;margin:20px 0 12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.scroll{overflow:auto;max-height:520px}table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;font-size:14px}td,th{text-align:right;padding:12px 10px;border-bottom:1px solid var(--line)}th{font-weight:600;background:#eef4f2;position:sticky;top:0;z-index:1}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}tbody tr:hover{background:#f4f8f6}caption{text-align:left;color:var(--muted);margin-bottom:12px}label{display:grid;gap:5px;font-size:13px;font-weight:600;max-width:100%}.filters{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:20px 0}.filters label{flex:1 1 185px}.filters label:first-child{flex:1.4 1 230px}summary{font-weight:600;cursor:pointer}details{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}details p{margin:10px 0}footer{padding:20px 0 40px;border-top:1px solid var(--line)}.key{margin:12px 0;font-size:14px}.compact{margin-top:14px}.compact td,.compact th{padding:11px 6px}.compact td:first-child{white-space:normal}
+@media(max-width:820px){.grid,.pair{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}nav a{margin:0 13px 0 0}.chartrow{grid-template-columns:80px 1fr 54px;gap:6px;font-size:13px}.stats b{font-size:28px}section{margin:30px 0}.compact{font-size:13px}}
+@media print{header{background:white;color:var(--ink)}header *{color:var(--ink)!important}nav,.options,.filters,button{display:none}.scroll{max-height:none;overflow:visible}.card,aside{break-inside:avoid}#dados .card{break-inside:auto}#dados table{font-size:9px;white-space:normal}#dados td,#dados th{padding:4px}*{print-color-adjust:exact}}
+h2{max-width:960px}section>p{max-width:850px}nav div{display:flex;gap:14px;flex-wrap:wrap}nav a{margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}.steps article{padding:22px}.steps strong{display:block;font:normal clamp(30px,3vw,44px) Georgia;color:var(--sea);margin:12px 0}.steps .card:last-child{background:var(--light)}
+.prompt{border-left:4px solid #d8793a;padding:16px 20px;background:#fff2e3;border-radius:0 10px 10px 0;margin-top:18px}
+select{min-width:0}select:focus-visible,button:focus-visible{outline:3px solid #c56729;outline-offset:3px}
+.runs{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:18px 0}.runs button{display:grid;place-items:center;padding:8px 0;background:#e8efef;border:0;font-size:13px;font-weight:600;color:var(--ink)}.runs .up{background:#006e67;color:white}.runs .down{background:#aa4817;color:white}.runs button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+.runs button:hover{box-shadow:inset 0 0 0 2px #142e38}.runs button:focus-visible{outline:3px solid #c56729}
+.pill{display:inline-block;height:12px;width:12px;background:#e8efef;border:1px solid #bccaca;margin-right:4px;border-radius:3px}.pill.up{background:var(--sea)}.pill.down{background:#aa4817}
+#runDetail strong{font-size:36px}#runDetail p+p{margin-top:10px}.scale{height:48px;position:relative;margin:22px 8px 10px;background:linear-gradient(to bottom,transparent 48%,#b4cbc5 48%,#b4cbc5 52%, transparent 52%)}
+.scale i,.scale b,.scale span,.scale em{position:absolute}.scale i{height:8px;background:var(--sea);top:20px;border-radius:6px}.scale b{height:100%;border-left:2px dashed #526868;top:0}.scale span{height:16px;width:16px;transform:translateX(-50%);top:16px;border-radius:50%;background:var(--ink)}.scale em{height:30px;top:9px;border-left:3px solid #c25823}
+#reading{background:#edf6f3;border-radius:10px;padding:18px;margin:12px 0;scroll-margin-top:20px}#reading p{margin-top:8px}#results tr.selected td{background:#e2f3ec}#results button{background:transparent;color:var(--sea);border:0;text-decoration:underline;padding:3px}#results button:hover{color:var(--ink)}
+#results td:first-child,#results th:first-child{position:sticky;left:0;background:white;z-index:1}#results th:first-child{z-index:2;background:#eef4f2}
+@media(max-width:820px){.steps{grid-template-columns:1fr}.runs{gap:4px}.runs button{font-size:11px}.card{overflow-wrap:anywhere}.steps article{padding:16px}.options select{max-width:100%}#results td:first-child,#results th:first-child{position:static}.stats div{padding-left:10px}}
+@media print{.runs button{print-color-adjust:exact}#results button{display:block}#results th,#results td{position:static!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><b class="tag">Marketing Science &nbsp; / &nbsp; Experimentos</b><div><a href="#efeito">Efeito</a><a href="#repeticoes">50 testes</a><a href="#precisao">Precisão</a><a href="#selecao">Seleção</a><a href="#dinamico">DiD dinâmico</a><a href="#dados">Dados ↓</a></div></nav>
+<h1>Incrementalidade em marketing</h1>
+<p>Quantas compras a campanha gerou a mais? Neste e-commerce simulado, podemos observar o que aconteceria com e sem anúncios e conferir se o experimento chegou perto da resposta.</p>
+<div class="stats" id="stats"></div>
+</div></header>
+<main>
+<noscript>Ative o JavaScript no navegador para visualizar os resultados integrados ao arquivo.</noscript>
+<section id="efeito">
+<small>01 &nbsp; / &nbsp; O efeito da campanha</small>
+<h2>Quantas compras mudaram por causa dos anúncios?</h2>
+<p>Imagine a mesma loja em duas situações. Na primeira, a campanha pode alcançar os clientes. Na segunda, está desligada. A diferença nas compras esperadas é o efeito que queremos medir.</p>
+<div class="row compact"><label for="reach">Alcance potencial da campanha</label><select id="reach" aria-describedby="reachHelp"><option value="S03_05">5% dos clientes</option><option value="S03_10">10% dos clientes</option><option value="S03_20">20% dos clientes</option><option value="S01" selected>50% dos clientes · cenário ideal</option><option value="S03_80">80% dos clientes</option></select></div>
+<div class="steps" id="story" aria-live="polite"></div>
+<p id="reachHelp" class="note">Mude o alcance para comparar cenários simulados. Os totais projetam a campanha para toda a base e incluem compras repetidas. No teste, só metade da base pôde receber anúncios.</p>
+<div class="prompt" id="translate"></div>
+<details><summary>Como passamos da taxa diária para o número de compras?</summary><p id="formula"></p><p>O alcance conta cada pessoa no máximo uma vez. Ela pode ver anúncios em vários dias. Por isso, dobrar o alcance não implica necessariamente dobrar as compras adicionais.</p></details>
+</section>
+<section id="repeticoes">
+<small>02 &nbsp; / &nbsp; Holdout · cenário ideal com 50% de alcance</small>
+<h2>Uma campanha pode funcionar e o teste não detectar?</h2>
+<p>Sim. Em cada repetição, sorteamos quem poderia receber a campanha e quem ficaria no controle. Novos clientes e variações nas compras podem esconder um efeito pequeno. Repetimos esse processo 50 vezes para medir a frequência com que isso acontece.</p>
+<div class="grid"><div class="card">
+<div class="row"><h3>Cada quadrado é um teste</h3><select id="runMethod" aria-label="Método para as 50 repetições"><option value="did">DiD · mudança</option><option value="post">Pós · médias</option><option value="cuped">CUPED · ajuste</option></select></div>
+<p class="note" id="methodExplain"></p><div id="runs" class="runs"></div>
+<div class="options note"><span><i class="pill up"></i>Positivo</span><span><i class="pill down"></i>Negativo</span><span><i class="pill"></i>Inconclusivo</span></div>
+<p class="note">Selecione um quadrado para ver a estimativa e a faixa de incerteza daquele teste.</p>
+<div class="prompt" id="runSummary" aria-live="polite"></div></div>
+<aside id="runDetail" aria-live="polite"></aside></div>
+</section>
+<section id="precisao">
+<small>03 &nbsp; / &nbsp; Cenário ideal · S01</small>
+<h2>Qual método chegou mais perto do efeito real?</h2>
+<p id="intro"></p>
+<div class="grid">
+<div class="card">
+<div class="row"><h3>Erro por método</h3><select id="design" aria-label="Selecionar desenho"></select></div>
+<p class="legend">Barras menores indicam menos erro. O RMSE resume a distância entre a estimativa e o efeito real nas 50 repetições, dando mais peso aos erros grandes.</p>
+<div id="chart" aria-live="polite"></div>
+<p class="note">Os traços mostram intervalos de 95% para o RMSE, calculados por bootstrap das repetições. As barras começam em zero.</p>
+<div class="scroll"><table class="compact"><thead><tr><th>Estimador</th><th>Viés (p.p.)</th><th>Cobertura</th><th>Poder</th></tr></thead><tbody id="quality"></tbody></table></div>
+</div>
+<aside><small>Leitura do resultado</small><div id="finding" aria-live="polite"></div><div class="hr"></div><h3>Como ler a tabela</h3><p class="note"><b>Viés</b> mostra se o método costuma exagerar ou subestimar o ganho. Erros positivos e negativos podem se anular.</p><p class="note"><b>Cobertura</b> conta quantas vezes o intervalo incluiu o efeito real. A referência é 95%.</p><p class="note"><b>Poder</b> conta quantas vezes o intervalo excluiu zero quando havia efeito. Um intervalo largo pode ter boa cobertura e pouco poder.</p></aside>
+</div>
+</section>
+<section id="selecao">
+<small>04 &nbsp; / &nbsp; População e seleção</small>
+<h2>Quem entra na comparação?</h2>
+<p id="populationStory"></p><p class="legend">Escolha um método para atualizar as duas comparações abaixo.</p><div class="options" id="methods"></div>
+<div class="pair">
+<article class="card"><h3>Efeito por cliente elegível</h3><p class="note">No cenário ideal, ajustamos cada resultado pela parcela de clientes que ele representa. Assim, todos os valores se referem à base inteira.</p>
+<div class="scroll"><table class="compact"><thead><tr><th>Desenho</th><th>Verdade¹</th><th>Estimativa¹</th><th>RMSE¹</th></tr></thead><tbody id="harm"></tbody></table></div>
+<p class="note">¹ Em pontos percentuais. A ponderação pressupõe efeito zero fora do estrato e entrega independente da alocação. A proxy predita pode excluir clientes expostos e fica fora desta comparação.</p></article>
+<article class="card"><h3>Escolha das regiões</h3><p class="note">No cenário S05, regiões têm tendências diferentes. Comparamos a alocação aleatória com a escolha de regiões em alta.</p>
+<div id="geo"></div><p class="note" id="geonote"></p></article>
+</div>
+</section>
+<section id="dinamico">
+<small>05 &nbsp; / &nbsp; Estudo complementar · Switchback</small>
+<h2>O efeito continua quando a mídia desliga?</h2>
+<p>Em cada região, a campanha pode ligar, desligar e voltar. O DiD dinâmico acompanha a região desde a primeira ativação. A referência é o que teria acontecido se ela continuasse sem campanha. Um dia sem mídia pode carregar o efeito de anúncios anteriores.</p>
+<div class="card compact">
+<div class="filters">
+<label>Cenário do estudo<select id="dinScenario"><option value="S04_S09">Efeitos heterogêneos e persistência</option><option value="S04">Efeitos heterogêneos</option><option value="S09">Persistência</option><option value="S01">Efeito homogêneo</option><option value="S00">Efeito nulo</option></select></label>
+<label>Calendário<select id="dinDesign"><option value="reserva">5 de 20 regiões sempre sem mídia</option><option value="original">Original · todas alternam</option></select></label>
+</div>
+<div class="scroll" tabindex="0"><table><caption>Conversão diária · efeitos, viés e erro Monte Carlo (EP MC) em pontos percentuais</caption>
+<thead><tr><th>Dia relativo</th><th>Mídia ligada¹</th><th>Efeito real</th><th>DiD dinâmico</th><th>Viés</th><th>EP MC do viés</th><th>Cobertura</th><th>Testes válidos</th></tr></thead><tbody id="dinRows"></tbody></table></div>
+<div class="prompt" id="dinText" aria-live="polite"></div>
+<p class="note">¹ Fração média das regiões analisadas com a campanha ligada no dia indicado. No calendário original, a composição muda conforme a disponibilidade de controles. O traço indica dado inaplicável ou falta de comparação válida.</p>
+<details><summary>Por que o DiD é diferente aqui?</summary>
+<p>No holdout, a alocação é fixa e comparamos a mudança média dos dois grupos. No switchback, para cada primeira ativação, medimos a mudança desde a véspera até o dia escolhido. Subtraímos a mudança nas mesmas datas das regiões que ainda não ativaram a mídia. Cada região que iniciou tem o mesmo peso.</p>
+<p>O placebo compara os dois dias anteriores à ativação. O dia 0 mede o início. Os demais dias medem o efeito da trajetória inteira no resultado daquele dia, inclusive pausas e retomadas. A tabela estima uma média que permite respostas diferentes, sem identificar o efeito individual de cada segmento.</p>
+<p>O exercício usa intervalos aproximados de 95% por jackknife regional. Com poucas regiões, a inferência é imprecisa. O EP MC informa a incerteza do viés médio entre as repetições. As estimativas principais de efeito contemporâneo na seção seguinte respondem a outra pergunta.</p>
+</details></div></section>
+<section id="dados">
+<small>06 &nbsp; / &nbsp; Resultados detalhados do benchmark principal</small>
+<h2>Explore os resultados por cenário</h2>
+<p>Filtre uma pergunta e selecione o nome de um desenho na tabela para ler a interpretação. Compare métodos que medem o mesmo efeito, na mesma população e unidade.</p>
+<div class="card compact">
+<div class="options" id="shortcuts"><b>Experimente</b><button data-s="S00" data-d="holdout">E se a mídia não tiver efeito?</button><button data-s="S01" data-d="go_dark">E se desligarmos a mídia?</button><button data-s="S08" data-d="saturation">Efeito nos vizinhos</button></div>
+<div class="filters"><label>Cenário<select id="scenario"></select></label><label>Desenho<select id="family"></select></label><label>Estimador<select id="est"></select></label><button class="primary" id="download">Baixar CSV ↓</button></div>
+<div id="reading" aria-live="polite"></div><div class="key"><b id="count" aria-live="polite"></b><button id="clear">Mostrar todos</button></div>
+<div class="scroll" tabindex="0"><table id="results"><thead></thead><tbody></tbody></table></div>
+<p class="note">Efeito, viés e RMSE em p.p. para conversão diária. Nas linhas de compras, as medidas estão em compras por cliente na janela ou por dia. Lift é uma variação relativa. O traço indica uma métrica indisponível ou inaplicável.</p>
+<details><summary>Como interpretar as métricas e os contrastes</summary>
+<p><b>Verdade</b> é o efeito calculado pelo simulador. <b>Estimativa</b> é a média das estimativas. <b>Viés</b> é a média dos erros com sinal. O <b>RMSE</b> penaliza mais os erros grandes.</p>
+<p><b>Cobertura</b> é a proporção de intervalos de confiança que contêm o efeito verdadeiro. A meta é 95%. <b>Erro tipo I</b> é a taxa de falsos positivos sob efeito nulo. Use o cenário S00 para avaliá-la.</p>
+<p><b>A−0</b> compara habilitar a campanha A com o controle. <b>B−A</b> compara duas campanhas. <b>Go-dark</b> mede desligar a mídia em relação a mantê-la. Os efeitos de saturação distinguem o tratamento próprio da influência sobre outras pessoas.</p>
+<p><b>DiD</b> compara mudanças entre os braços. <b>Pós</b> compara médias depois da alocação. <b>CUPED</b> ajusta os resultados pelo histórico anterior ao teste. O CSV exporta os valores originais, com efeitos de conversão em escala de probabilidade.</p></details>
+</div>
+</section>
+<footer><b>Estudo de simulação · execução rápida</b><p id="scope"></p><p>Com 50 repetições, pequenas diferenças têm incerteza considerável. Os métodos geográficos e de marketplace são aproximações didáticas. A comparação bilateral sob interferência não identifica automaticamente o efeito de implementação integral.</p></footer>
+</main>
+<script id="data" type="application/json">__RESULTADOS__</script>
+<script>
+const $=id=>document.getElementById(id), payload=JSON.parse($('data').textContent), c=payload.config;
+function unpack(key){const [fields,...rows]=payload[key]; return rows.map(r=>Object.fromEntries(fields.map((k,i)=>[k,r[i]===null?null:isNaN(+r[i])?r[i]:+r[i]])))}
+const all=unpack('summary'),harm=unpack('harmonized'),sens=unpack('sensitivity');
+const fmt=(x,d=4)=>x==null?'—':x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pp=x=>x==null?'—':fmt(x*100), pct=x=>x==null?'—':fmt(x*100,0)+'%', unique=a=>[...new Set(a)];
+const names={holdout:'Holdout',ghost_ads:'Ghost Ads',ghost_bids:'Ghost Bids',predicted_proxy:'Proxy predita',double_blind:'Double-blind',geo_rct:'Geo RCT',psa:'PSA',rd:'Descontinuidade',post:'Pós',cuped:'CUPED',did:'DiD',wald_ipw:'Wald IPW',ipw:'IPW',synthetic_did:'DiD sintético',did_geo:'DiD regional',eligible:'Elegíveis',potential_render:'Exposição potencial',opportunity:'Oportunidade',predicted:'Seleção predita',equal_geo:'Peso igual por região',treated_geos:'Regiões tratadas',cutoff:'Limiar',compliers:'Aderentes'};
+Object.assign(names,{matched_markets:'Mercados pareados',randomized_bid:'Lances sorteados',budget_split:'Divisão de verba',factorial:'Fatorial',geo_factorial:'Fatorial por região',geo_budget:'Orçamento regional',global_holdout:'Holdout global',go_dark:'Pausa da mídia',head_to_head:'Campanha A/B',heavy_down:'Redução do lance',heavy_up:'Aumento do lance',multi_cell:'Multicélula',saturation:'Saturação',switchback:'Alternância temporal',synthetic_markets:'Controle regional',throttling:'Admissão ao leilão',two_sided:'Sorteio bilateral',synthetic:'Controle sintético',local_level:'Nível local',matrix_completion:'Preenchimento de matriz',local_linear:'Regressão local',within_geo:'Dentro da região',between_geo:'Entre regiões',contemporary:'Efeito atual',lag_adjusted:'Ajuste de defasagem',cell_11_vs_00:'Ambos vs. nenhum',compliers:'Expostos pela admissão'});
+const label=k=>names[k]||k.replaceAll('_',' ').replace(/^./,a=>a.toUpperCase());
+const scenarios={S00:'Efeito nulo',S01:'Ideal',S02:'Seleção algorítmica',S03_05:'Alcance de 5%',S03_10:'Alcance de 10%',S03_20:'Alcance de 20%',S03_80:'Alcance de 80%',S04:'Heterogeneidade',S05:'Tendências regionais',S06:'Contaminação',S07:'Predição imperfeita',S08:'Interferência',S09:'Efeito persistente',S10:'Retornos decrescentes',S11:'Competição e orçamento',S12:'Marketplace',S13:'Placebo ativo',S14:'Cenário combinado'};
+function options(id,values,first,display=label){
+ const el=$(id),prev=el.value;el.replaceChildren();
+ if(first)el.add(new Option(first,''));
+ for(const v of values)el.add(new Option(display(v),v));
+ if(values.includes(prev))el.value=prev;
+}
+$('stats').innerHTML=[[c.n,'clientes por repetição'],[c.reps,'repetições Monte Carlo'],[unique(all.map(r=>r.design_id)).length,'desenhos e famílias'],[all.reduce((n,r)=>n+r.n_replications,0),'estimativas calculadas']].map(([v,k])=>'<div><b>'+fmt(v,0)+'</b>'+k+'</div>').join('');
+$('scope').textContent='Dados sintéticos de '+c.geos+' regiões, com '+c.pre+' dias de histórico, '+c.days+' de campanha e '+c.follow+' de acompanhamento. Semente '+c.seed+'.';
+const trio=['did','post','cuped'];
+const dynamicRows=unpack('dynamic');
+function dynamicView(){
+ const rows=dynamicRows.filter(r=>r.scenario_id===$('dinScenario').value&&r.design_id===$('dinDesign').value);
+ const ordered=['pre','h0','h1','h2','h3','h7'].map(key=>rows.find(r=>r.estimand_id===key));
+ $('dinRows').innerHTML=ordered.map(r=>{
+  const day=r.estimand_id==='pre'?'Placebo prévio':r.estimand_id==='h0'?'Dia 0 · início':'Dia +'+r.estimand_id.slice(1);
+  const values=[day,r.share_on==null?'—':fmt(100*r.share_on,1)+'%',pp(r.true_effect),pp(r.mean_estimated_effect),pp(r.bias),pp(r.mcse_bias),pct(r.coverage),r.valid+' / '+r.n_replications];
+  return '<tr>'+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+ }).join('');
+ const last=ordered.at(-1);
+ $('dinText').textContent=last.valid===0?'No dia +7, todas as regiões já haviam ligado a campanha. Nenhuma repetição teve controles válidos. Um efeito desconhecido é diferente de um efeito zero. Selecione o calendário com reserva para ver a diferença.':'No dia +7, o efeito real médio foi de '+pp(last.true_effect)+' p.p. e a estimativa foi de '+pp(last.mean_estimated_effect)+' p.p. A reserva manteve controles disponíveis em todas as repetições. Compare os cenários com e sem persistência para observar o efeito do histórico.';
+}
+$('dinScenario').onchange=dynamicView;$('dinDesign').onchange=dynamicView;dynamicView();
+const getRow=(s,d,k='did')=>all.find(r=>r.scenario_id===s&&r.design_id===d&&r.estimator===k);
+function story(){
+ const id=$('reach').value, r=getRow(id,'holdout'),g=getRow(id,'ghost_ads'), days=c.days+c.follow;
+ const volume=r.true_effect*c.n*days;
+ $('story').innerHTML=[
+  ['1 · Público potencial',fmt(g.mean_n,0),'clientes receberiam ao menos um anúncio se a campanha estivesse disponível para todos.'],
+  ['2 · Conversão diária','+'+pp(r.true_effect)+' p.p.','é o aumento médio na probabilidade de compra por cliente por dia.'],
+  ['3 · Compras adicionais','≈ '+fmt(volume,0),'compras a mais para '+fmt(c.n,0)+' clientes em '+days+' dias, na média das simulações.']
+ ].map(([heading,value,desc])=>'<article class="card"><small>'+heading+'</small><strong>'+value+'</strong><p>'+desc+'</p></article>').join('');
+ $('translate').innerHTML='<b>O mesmo ganho em duas escalas.</b> A conversão diária cresceu '+pp(r.true_effect)+' ponto percentual (p.p.). Em relação à taxa que a loja teria sem campanha, isso representa um aumento médio de <b>'+fmt(r.true_lift,2)+'%</b>, chamado de lift.';
+ $('formula').textContent='Dividimos o aumento em pontos percentuais por 100 para obter a probabilidade. Depois multiplicamos pela base e pelo período. A conta é '+fmt(r.true_effect,8)+' × '+fmt(c.n,0)+' clientes × '+days+' dias ≈ '+fmt(volume,1)+' compras. São '+c.days+' dias de campanha e '+c.follow+' de acompanhamento.';
+}
+$('reach').onchange=story;story();
+const explanation={did:'DiD desconta da mudança do grupo da campanha a mudança que ocorreu no controle.',post:'Pós compara a média de compras dos grupos na janela após o sorteio, sem usar o histórico.',cuped:'CUPED usa o histórico de compra para ajustar a comparação entre os grupos sorteados.'};
+let chosen=0;
+const sign=r=>r.lo>0?'up':r.hi<0?'down':'';
+function repeats(){
+ const k=$('runMethod').value, runs=payload.runs.filter(r=>r.estimator===k).sort((a,b)=>a.replication_id-b.replication_id);
+ $('methodExplain').textContent=explanation[k];
+ const up=runs.filter(r=>sign(r)==='up').length,down=runs.filter(r=>sign(r)==='down').length;
+ $('runSummary').innerHTML='<b>'+up+(up===1?' positivo, ':' positivos, ')+down+' negativos e '+(runs.length-up-down)+' inconclusivos.</b> O efeito real foi positivo nas '+runs.length+' repetições. Quando o intervalo inclui zero, os dados não permitem afirmar a direção do efeito com esse teste.';
+ const max=Math.max(...runs.flatMap(r=>[Math.abs(r.lo),Math.abs(r.hi)]))*1.05;
+ const pos=x=>50+x/max*50;
+ function selectRun(i){
+  chosen=i;const r=runs[i];
+  Array.from($('runs').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
+  const outcome=sign(r)==='up'?'Positivo':sign(r)==='down'?'Negativo':'Inconclusivo';
+  const covered=r.lo<=r.true_effect&&r.true_effect<=r.hi;
+  $('runDetail').innerHTML='<small>Teste '+(i+1)+' · '+outcome+'</small><strong>'+pp(r.effect)+' p.p.</strong><p>Estimativa de '+label(k)+' para a mudança na conversão diária.</p><div class="scale" aria-hidden="true"><i style="left:'+pos(r.lo)+'%;width:'+(pos(r.hi)-pos(r.lo))+'%"></i><b style="left:50%"></b><em style="left:'+pos(r.true_effect)+'%"></em><span style="left:'+pos(r.effect)+'%"></span></div><p class="note">● Estimativa &nbsp; ┆ Zero &nbsp; <b style="color:#a8481c">│ Efeito real</b></p><p><b>Intervalo de 95%</b><br>'+pp(r.lo)+' a '+pp(r.hi)+' p.p.</p><p>O simulador conhece o ganho real desta repetição, <b>'+pp(r.true_effect)+' p.p.</b> Ele ficou '+(covered?'dentro':'fora')+' do intervalo.</p><p class="note">'+(sign(r)?'O intervalo excluiu zero. '+(sign(r)==='down'?'Neste teste, o sinal saiu invertido.':'O teste identificou a direção correta.'):'O intervalo inclui zero. A diferença observada também é compatível com uma campanha sem efeito.')+'</p>';
+ }
+ $('runs').replaceChildren();
+ runs.forEach((r,i)=>{const btn=document.createElement('button');btn.className=sign(r);btn.textContent=i+1;btn.setAttribute('aria-label','Teste '+(i+1)+' · '+(sign(r)==='up'?'positivo':sign(r)==='down'?'negativo':'inconclusivo'));btn.onclick=()=>selectRun(i);$('runs').append(btn)});
+ selectRun(chosen);
+}
+$('runMethod').onchange=repeats;repeats();
+const definitions={holdout:'O holdout compara todos os clientes sorteados para a campanha com o controle, mesmo quando não receberam anúncios.',ghost_bids:'Ghost Bids considera apenas quem teria uma oportunidade de lance, mesmo que o anúncio perdesse o leilão.',ghost_ads:'Ghost Ads considera apenas quem receberia o anúncio caso a campanha estivesse ativa.',predicted_proxy:'A proxy seleciona clientes que um modelo classificou como prováveis destinatários.',double_blind:'O sistema decide o leilão antes de consultar o grupo e bloquear a entrega no controle.',geo_rct:'O sorteio é por região. Cada região tem o mesmo peso, independentemente do número de clientes.',matched_markets:'O teste agrupa regiões com históricos parecidos e sorteia o tratamento dentro de cada par.'};
+const h0=getRow('S01','holdout'),g0=getRow('S01','ghost_ads');
+$('populationStory').textContent='Ghost Ads encontra um efeito real de '+pp(g0.true_effect)+' p.p. entre os clientes que receberiam mídia. O holdout encontra '+pp(h0.true_effect)+' p.p. na base inteira. Como só metade receberia anúncios neste cenário, o primeiro efeito é o dobro do segundo. A campanha gerou as mesmas compras adicionais.';
+
+options('design',['holdout','ghost_bids','ghost_ads','predicted_proxy','double_blind','geo_rct','matched_markets'],null);
+function bar(text,v,max,tick='',active=false){
+ return '<div class="chartrow"><span>'+text+'</span><div class="track"><i class="'+(active?'focus':'')+'" style="width:'+100*Math.abs(v)/max+'%"></i>'+tick+'</div><b>'+pp(v)+'</b></div>';
+}
+function precision(){
+ const rows=trio.map(k=>all.find(r=>r.scenario_id==='S01'&&r.design_id===$('design').value&&r.estimator===k));
+ const best=rows.reduce((a,b)=>a.rmse<b.rmse?a:b),max=Math.max(...rows.map(r=>r.rmse_high))*1.05;
+ $('intro').textContent=definitions[best.design_id]+' O efeito verdadeiro médio foi de '+pp(best.true_effect)+' p.p. na conversão diária. O cálculo inclui os dias de acompanhamento.';
+ $('chart').innerHTML=rows.map(r=>bar(label(r.estimator),r.rmse,max,'<span class="whisker" title="Intervalo de 95% de '+pp(r.rmse_low)+' a '+pp(r.rmse_high)+' p.p." style="left:'+100*r.rmse_low/max+'%;width:'+100*(r.rmse_high-r.rmse_low)/max+'%"></span>',r===best)).join('');
+ $('quality').innerHTML=rows.map(r=>'<tr><td>'+label(r.estimator)+'</td><td>'+pp(r.bias)+'</td><td>'+pct(r.coverage)+'</td><td>'+pct(r.power)+'</td></tr>').join('');
+ $('finding').innerHTML='<strong>'+pp(best.rmse)+' p.p.</strong><p>Foi o menor RMSE observado, com <b>'+label(best.estimator)+'</b>. O intervalo de 95% para esse erro vai de '+pp(best.rmse_low)+' a '+pp(best.rmse_high)+' p.p.</p><p class="note">O intervalo excluiu zero em '+Math.round(best.power*best.valid)+' de '+best.valid+' repetições com esse estimador. Diferenças pequenas entre métodos podem variar em uma nova rodada.</p>';
+}
+$('design').onchange=precision;precision();
+function selection(k){
+ for(const btn of $('methods').children)btn.setAttribute('aria-pressed',btn.value===k);
+ $('harm').innerHTML=harm.filter(r=>r.scenario_id==='S01'&&r.estimator===k).map(r=>'<tr><td>'+label(r.design_id)+'</td><td>'+pp(r.true_effect)+'</td><td>'+pp(r.mean_estimated_effect)+'</td><td>'+pp(r.rmse)+'</td></tr>').join('');
+ const [a,b]=['random_geo','selected_geo'].map(id=>sens.find(r=>r.design_id===id&&r.estimator===k));
+ const max=Math.max(Math.abs(a.bias),Math.abs(b.bias));
+ $('geo').innerHTML='<p class="legend">Viés em pontos percentuais · '+label(k)+'</p>'+bar('Sorteadas',a.bias,max,'',true)+bar('Em alta',b.bias,max);
+ $('geonote').textContent='A seleção de regiões em alta aumentou o viés em '+pp(b.bias-a.bias)+' p.p. em relação ao sorteio. Parte do crescimento que já ocorreria nessas regiões acabou sendo creditada à campanha.';
+}
+for(const k of trio){const btn=document.createElement('button');btn.value=k;btn.textContent=label(k);btn.onclick=()=>selection(k);$('methods').append(btn)}
+selection('did');
+options('scenario',Object.keys(scenarios),'Todos os cenários',k=>k+' · '+scenarios[k]);
+$('scenario').value='S01';
+let filtered=[];
+const contrastNames={'A-0':'Campanha A vs. controle','B-0':'Campanha B vs. controle','B-A':'Campanha B vs. A','A-PSA':'Marca vs. placebo','split-shared':'Verba dividida vs. compartilhada','go_dark-maintain':'Pausar vs. manter','heavy_up-maintain':'Aumentar vs. manter','heavy_down-maintain':'Reduzir vs. manter','limited-0':'Mídia limitada vs. controle','all-0':'Todos os canais vs. controle','high-low':'Lance alto vs. baixo','current_day':'Ativar mídia hoje',coupon:'Efeito médio do cupom',media:'Efeito médio da mídia',interaction:'Ganho conjunto além da soma',media_coupon:'Mídia com cupom',media_no_coupon:'Mídia sem cupom',rollout:'Implementar para todos vs. ninguém',total:'Cobertura de 100% vs. 0%',admission:'Permitir vs. bloquear o lance',complier:'Efeito nos expostos pela admissão',cutoff:'Efeito no limite de elegibilidade',treated_geos:'Campanha vs. previsão sem campanha'};
+function contrast(k){
+ if(contrastNames[k])return contrastNames[k];
+ const [type,rate]=k.split('_');
+ return (type==='direct'?'Direto':'Indireto')+' com '+pct(Number(rate))+' de cobertura';
+}
+function interpret(i){
+ const r=filtered[i],daily=r.outcome==='daily_conversion',f=daily?pp:val=>fmt(val);
+ const unit=daily?' p.p.':r.outcome==='fulfilled_per_day'?' compras por cliente por dia':' compras por cliente na janela';
+ const nullEffect=Math.abs(r.true_effect)<1e-12;
+ const advice={
+   go_dark:'Um valor negativo indica perda ao desligar a mídia. A referência é continuar anunciando.',
+   heavy_down:'Uma queda pequena nas vendas pode compensar se a economia for maior que a perda de margem.',
+   heavy_up:'Para decidir se vale expandir, compare o gasto adicional com a margem sobre as novas vendas.',
+   head_to_head:'Vencer A não garante que B seja melhor que não anunciar.',
+   saturation:r.estimand_id.startsWith('indirect')?'Comparamos clientes sem oferta com os de regiões sem campanha para medir a influência dos vizinhos.':r.estimand_id==='total'?'Comparamos regiões inteiramente cobertas com regiões sem nenhuma oferta.':'Comparamos clientes com e sem oferta dentro do mesmo nível de cobertura regional.',
+   two_sided:'A disputa por estoque afeta clientes de outros grupos. O contraste observado não identifica com segurança o efeito para o mercado inteiro.',
+   switchback:'A mídia muda ao longo do tempo. Exposições anteriores podem influenciar as compras de hoje.',
+   psa:'O placebo pode mudar o comportamento de compra. O ganho é relativo à mensagem de controle.',
+   global_holdout:'O contraste avalia os canais em conjunto. Não permite repartir o ganho entre eles.',
+   synthetic_markets:'O ganho depende da qualidade da previsão para as regiões tratadas na ausência de campanha.',
+   rd:'A comparação vale para clientes próximos do limite de elegibilidade.',
+   budget_split:'O resultado mostra o efeito de mudar a regra do orçamento entre campanhas.',
+   throttling:r.estimand_id==='complier'?'O efeito se refere a quem só recebe mídia graças à admissão no leilão.':'O sorteio permite entrar no leilão, mas o participante ainda precisa vencer.'
+ };
+ const error=r.bias>0?'acima':'abaixo';
+ const rate=nullEffect?r.type_I_error:r.power;
+ const description=rate==null?'':nullEffect?'Mesmo sem efeito, o teste indicou diferença em '+pct(rate)+' das repetições válidas. Essa é a taxa de falsos positivos.':'Em '+pct(rate)+' das repetições válidas, o intervalo excluiu zero. Essa frequência estima o poder do teste.';
+ $('reading').innerHTML='<small>'+scenarios[r.scenario_id]+' · '+label(r.design_id)+' · '+label(r.estimator)+'</small><h3>'+contrast(r.estimand_id)+'</h3><p>O efeito real médio foi de <b>'+f(r.true_effect)+unit+'</b> e a estimativa média foi de <b>'+f(r.mean_estimated_effect)+unit+'</b>, '+f(Math.abs(r.bias))+unit+' '+error+' do valor real.</p><p>'+(r.true_effect*r.mean_estimated_effect<0&&!nullEffect?'<b>A estimativa média ficou no sentido oposto ao efeito real.</b> ':'')+description+'</p><p class="note">'+(advice[r.design_id]||definitions[r.design_id]||'Leia o contraste considerando a população indicada e compare a incerteza entre métodos.')+'</p>';
+ Array.from($('results').tBodies[0].rows).forEach((row,j)=>row.classList.toggle('selected',i===j));
+}
+
+function draw(){
+ const s=$('scenario').value, rows=all.filter(r=>!s||r.scenario_id===s);
+ options('family',unique(rows.map(r=>r.design_id)).sort(),'Todos os desenhos');
+ const family=rows.filter(r=>!$('family').value||r.design_id===$('family').value);
+ options('est',unique(family.map(r=>r.estimator)).sort(),'Todos os estimadores');
+ filtered=family.filter(r=>!$('est').value||r.estimator===$('est').value);
+ $('count').textContent=fmt(filtered.length,0)+' de '+all.length+' combinações';
+ const cols=['Desenho','Cenário','Estimador','Contraste','População','Unidade','Verdade','Estimativa','Viés','RMSE','Cobertura','Poder','Erro tipo I','Lift real','Lift estimado','Gasto médio (R$)','Repetições válidas'];
+ $('results').tHead.innerHTML='<tr>'+cols.map(v=>'<th>'+v+'</th>').join('')+'</tr>';
+ $('results').tBodies[0].innerHTML=filtered.map((r,i)=>{
+ const daily=r.outcome==='daily_conversion',f=daily?pp:v=>fmt(v);
+ const cells=['<button data-index="'+i+'">'+label(r.design_id)+'</button>',r.scenario_id,label(r.estimator),contrast(r.estimand_id),label(r.population),daily?'p.p.':r.outcome==='fulfilled_per_day'?'compras/dia':'compras',f(r.true_effect),f(r.mean_estimated_effect),f(r.bias),f(r.rmse),pct(r.coverage),pct(r.power),pct(r.type_I_error),...[r.true_lift,r.mean_estimated_lift].map(v=>v==null?'—':fmt(v,2)+'%'),fmt(r.mean_cost,2),r.valid];
+ return '<tr>'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+ }).join('');
+ $('results').parentElement.scrollTo(0,0);
+ interpret(Math.max(0,filtered.findIndex(r=>r.design_id==='holdout'&&r.estimator==='did')));
+}
+$('results').onclick=e=>{const b=e.target.closest('button');if(b){interpret(+b.dataset.index);$('reading').scrollIntoView({block:'nearest'})}};
+for(const id of ['scenario','family','est'])$(id).onchange=draw;
+for(const btn of $('shortcuts').querySelectorAll('button'))btn.onclick=()=>{
+ $('scenario').value=btn.dataset.s;$('est').value='';draw();$('family').value=btn.dataset.d;draw();$('est').value='did';if($('est').selectedIndex<0)$('est').value='';draw()
+};
+$('clear').onclick=()=>{for(const id of ['scenario','family','est'])$(id).value='';draw()};
+$('download').onclick=()=>{
+ const csv=[Object.keys(filtered[0]),...filtered.map(r=>Object.values(r))].map(row=>row.map(v=>typeof v==='number'?String(v).replace('.',','):v??'').join(';')).join('\r\n');
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));link.download='incrementalidade.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+};
+draw();$('family').value='holdout';draw();
+</script></body></html>
+

@@ -1,0 +1,250 @@
+01|Quem não viu o anúncio também conta
+A loja sorteou 20 mil clientes em partes iguais antes da campanha. O algoritmo conseguiu entregar anúncios a apenas 2 mil dos 10 mil clientes liberados. O fornecedor propõe comparar esses 2 mil com o controle inteiro. O que acontece com os outros 8 mil?
+Grupo|Clientes|Compradores|Conversão
+Liberados com entrega|2.000|160|8,00%
+Liberados sem entrega|8.000|260|3,25%
+Controle sorteado|10.000|400|4,00%
+A conta por alocação|Some os 160 e os 260 compradores. A taxa do grupo liberado foi de 420 em 10 mil, ou 4,2%. O ganho estimado foi de 0,2 ponto percentual, equivalente a 20 compradores adicionais por 10 mil elegíveis. O lift relativo foi de 5%.
+De onde viria um lift de 100%?|Os 8% entre expostos são o dobro dos 4% do controle. Mas entrar no aplicativo, disputar leilões e ser escolhido pelo algoritmo pode revelar intenção de compra. O sorteio equilibrou os 10 mil de cada lado. A seleção posterior dos 2 mil desfez essa garantia.
+Quanto confiar nos 20 compradores?|Com compras independentes por cliente, um intervalo normal aproximado de 95% para a diferença vai de −0,35 a +0,75 ponto percentual. Esses dados comportam tanto perda quanto ganho. Uma estimativa positiva isolada não basta para ampliar a verba.
+Peça a tabela completa desde o sorteio e um intervalo para o efeito por elegível. Se a decisão for sobre quem receberia a mídia, examine como a ficha 03 constrói essa referência.
+02|O lance que nunca virou impressão
+Em uma campanha de retargeting, cada cliente pode gerar muitas visitas. O fornecedor oferece medir apenas quem chegou à etapa em que o anunciante faria um lance. Para entender o recorte, acompanhe pessoas únicas desde o início.
+Etapa na janela|Teste|Controle
+Clientes sorteados|10.000|10.000
+Com lance potencial|3.000|3.000
+Com anúncio entregue|900|0
+Por que registrar o lance no controle?|A decisão de ofertar precisa ficar registrada antes do bloqueio. Assim, um cliente do controle que abriu uma página elegível aparece na mesma etapa do funil que seu equivalente no teste. Se a única tabela disponível for a de lances enviados, o controle desaparece dela.
+O que as vendas dizem|Suponha 150 compradores no teste e 135 no controle entre os 3 mil de cada lado. A diferença é 5% − 4,5% = 0,5 ponto percentual. Esse resultado inclui quem perdeu a disputa. Dividir as 15 compras pelos 900 alcançados exige hipóteses adicionais sobre o efeito da entrega.
+O risco das visitas repetidas|Se o anúncio de segunda leva o cliente a voltar na terça, o número de lances já é consequência da campanha. Dar uma linha de análise a cada lance dá mais peso a quem voltou. Compare também por cliente a partir da primeira oportunidade válida.
+Peça uma reconciliação de clientes únicos, lances, vitórias e impressões. Se o fornecedor vender ganho por pessoa impactada, pergunte qual evidência permite passar dos 3 mil potenciais aos 900 alcançados.
+03|Como saber quem teria visto a campanha?
+Uma cliente abre o aplicativo. A campanha vence a disputa pelo espaço. No grupo de teste, a plataforma permite a entrega. No controle, ela registra a decisão e suprime a campanha. O evento fantasma precisa existir antes de alguém saber se a cliente comprou.
+Clientes por braço|Teste|Controle
+Elegíveis|10.000|10.000
+Com entrega potencial|2.000|2.000
+Compradores nesse grupo|120|100
+Do registro ao efeito|Entre os clientes com entrega potencial, a conversão passa de 5% para 6%. O lift é de 20%, com 20 compradores adicionais por 2 mil. Se a campanha não afetar ninguém fora desse grupo, o ganho absoluto na base de 10 mil será 0,2 ponto percentual. O lift na base inteira ainda depende da conversão basal dessa base.
+Que anúncio ocupou o lugar?|Se a cliente do controle recebeu uma oferta concorrente, a comparação incorpora o efeito de deslocar esse concorrente. Isso pode refletir a decisão real de participar do leilão. Mas não permite prometer o mesmo ganho em um espaço que ficaria vazio.
+Como o orçamento quebra a comparação|Se cada impressão suprimida libera saldo, o sistema pode alcançar outro cliente à tarde. O grupo que teria recebido a campanha passa a depender de quem foi bloqueado de manhã. Verifique se o sistema simula o consumo da verba e se as regras de frequência seguem o mesmo histórico.
+Peça um registro anonimizado com horário, decisão de entrega, bloqueio e substituição. Se houver apenas um escore de probabilidade, avalie a validação da ficha 04 antes de aceitar o rótulo.
+04|Uma previsão de 80% pode esconder perdas
+Uma consultoria treinou um modelo para escolher clientes que provavelmente receberiam mídia. Antes da campanha, ela separou uma amostra independente de mil pessoas em que a entrega potencial pôde ser verificada. A tabela mostra o desempenho nessa validação.
+Previsão|Receberia|Não receberia|Total
+Selecionado|160|40|200
+Fora do recorte|80|720|800
+Total|240|760|1.000
+Dois significados de acerto|Entre os 200 selecionados, 160 receberiam a campanha. A precisão é de 80%. Mas havia 240 destinatários potenciais. O modelo encontrou 160 deles, ou 66,7%. Um terço das pessoas alcançáveis ficou de fora.
+O que a randomização ainda protege|Se o mesmo critério foi fixado antes do teste e aplicado igualmente aos grupos sorteados, a comparação dentro dos 200 mede a política para o público selecionado. Os 40 falsos positivos podem diluir o efeito. Os 80 excluídos podem responder de forma diferente.
+Por que uma correção simples pode falhar|Dividir o efeito observado por 80% não recupera o comportamento dos 80 clientes perdidos. Para avaliar o modelo, peça também a taxa real de entrega em cada faixa de probabilidade. Um escore de 0,8 deveria corresponder a uma frequência próxima de 80% em dados comparáveis.
+Solicite o desempenho por canal e período, além do efeito por elegível. Este exemplo explica uma seleção por escore. Para aceitar uma reprodução do artigo original, peça a especificação do estimador usado após a previsão.
+05|Quanto o anúncio de controle mudou a compra?
+A marca ocupa espaços de publicidade com seu anúncio ou com uma mensagem de utilidade pública. Para verificar se a mensagem é neutra, a equipe sorteia ainda um terceiro grupo em que a marca não compra o espaço. A medição de compras é igual nos três grupos.
+Política|Clientes|Compradores|Taxa
+Marca|10.000|540|5,4%
+Mensagem social|10.000|500|5,0%
+Sem compra de espaço|10.000|520|5,2%
+Duas perguntas levam a duas contas|A marca supera a mensagem social em 40 compradores, ou 0,4 ponto percentual. Em relação à política de não comprar o espaço, a diferença cai para 20 compradores, ou 0,2 ponto. O primeiro contraste vale o dobro do segundo neste exemplo.
+O placebo pode interferir|A mensagem pode ocupar o lugar de outra publicidade ou mudar o contexto de navegação. A diferença de 20 clientes entre os controles também pode ser ruído amostral. Peça um intervalo para essa diferença e defina qual desvio seria tolerável para a decisão.
+Quem paga pelo controle?|Considere R$ 3 mil gastos com o placebo. É um custo para produzir evidência. Se o próximo plano for veicular a marca contra a alternativa de não anunciar, use o gasto dessa alternativa no retorno da campanha e registre os R$ 3 mil à parte no custo do teste.
+Se a empresa estiver decidindo comprar ou não mídia, use o terceiro grupo como referência. Sem ele, documente o que precisaria ser verdade para considerar a mensagem equivalente à ausência da campanha.
+06|O algoritmo consegue descobrir o grupo?
+O fornecedor afirma que o mecanismo de compra só conhece o grupo depois do leilão. Para auditar essa afirmação, imagine um sistema em que o lance inicial é idêntico para todos, mas os cliques do primeiro dia alimentam o modelo usado no segundo.
+Indicador do leilão|Teste|Controle
+Lance médio no dia 1|R$ 2,00|R$ 2,00
+Lance médio no dia 2|R$ 2,40|R$ 1,90
+Vitórias no dia 2|35%|24%
+O que significa estar cego|A rotina que calcula o lance não deveria mudar sua decisão em função do braço antes da disputa. Ocultar a coluna de tratamento é apenas uma etapa. O histórico de cliques, a contagem de frequência e o saldo podem revelar indiretamente quem recebeu mídia.
+Como interpretar a divergência|No segundo dia, a diferença de lances é de R$ 0,50 e a de vitórias é de 11 pontos percentuais. A divergência é um sinal para investigação. Pode refletir aprendizado, composição distinta de oportunidades ou flutuação aleatória. A tabela sozinha não identifica a causa.
+Como testar o mecanismo|Peça que a plataforma reproduza uma decisão com as mesmas entradas, alterando apenas o marcador do braço. Depois compare a evolução das entradas no tempo. O primeiro teste detecta uso direto da alocação. O segundo procura os efeitos indiretos do aprendizado.
+Se o aprendizado fizer parte da política avaliada, apresente o efeito do sistema completo por alocação. Evite atribuir a diferença exclusivamente ao criativo quando a seleção das oportunidades também mudou.
+07|A versão com mais pedidos vale menos?
+A loja já decidiu fazer uma campanha e quer escolher entre duas ofertas. A versão A comunica entrega rápida. A versão B concede desconto. O volume de mídia é igual. A margem por pedido já desconta o incentivo e os demais custos variáveis.
+Indicador|Versão A|Versão B
+Clientes sorteados|10.000|10.000
+Pedidos|500|550
+Margem por pedido|R$ 40|R$ 34
+A leitura comercial|B gerou 50 pedidos a mais, crescimento de 10% em relação a A. A contribuição de A foi de R$ 20 mil. A de B foi de R$ 18.700. Com o mesmo gasto de mídia, escolher B reduz a contribuição observada em R$ 1.300.
+Quanto B teria de vender?|Para alcançar os R$ 20 mil de A com R$ 34 por pedido, B precisaria de pelo menos 589 pedidos. Essa conta ajuda a escolher a métrica que deve orientar o teste. Compare também a margem por cliente sorteado para incluir quem não comprou.
+Qual mudança foi testada?|O incentivo e a mensagem mudaram juntos. Mesmo que B vença com precisão, o resultado vale para a oferta inteira. Para isolar o enquadramento, compare “10% até R$ 100” com “R$ 100” apenas em cestas elegíveis de pelo menos R$ 1.000, com condições idênticas.
+Antes de escolher B, peça a incerteza da diferença de margem e o custo de eventuais recompras. Para saber se alguma versão supera a ausência de campanha, inclua o controle da ficha 08.
+08|A melhor média prova que existe uma vencedora?
+Uma empresa compara vídeo e imagem estática com uma referência sem campanha. Todos os grupos são sorteados na mesma base. A equipe combina de antemão que só pagará mais pela produção de vídeo se ele superar a imagem.
+Célula|Clientes|Compradores|Taxa
+Sem campanha|10.000|400|4,0%
+Imagem A|10.000|440|4,4%
+Vídeo B|10.000|460|4,6%
+Três decisões possíveis|A diferença entre A e o controle é 0,4 ponto percentual. Entre B e o controle é 0,6 ponto. A vantagem de B sobre A é apenas 0,2 ponto, ou 20 compradores por 10 mil. É essa última diferença que pode pagar o custo adicional do vídeo.
+O erro dos dois testes separados|Imagine que B tenha passado o critério de significância contra o controle e A tenha ficado pouco abaixo. Essa classificação não testa a distância entre B e A. Com os dados da tabela, o intervalo normal simples de 95% para B menos A fica aproximadamente entre −0,37 e +0,77 ponto percentual.
+Como controlar descobertas por acaso|Se a empresa quer fazer três afirmações confirmatórias com risco conjunto de 5%, uma opção conservadora é testar cada contraste a 1,67%. Também é possível definir uma comparação principal e declarar as demais exploratórias antes de iniciar.
+Peça a comparação direta entre as versões, a regra de multiplicidade e o custo adicional por comprador necessário para justificar a troca. A ordem das médias sozinha deixa essa escolha em aberto.
+09|O cupom torna a mídia mais eficaz?
+Uma loja quer saber se deve anunciar para clientes que já ganharam cupom. Sorteia mídia e cupom de forma independente. A tabela mostra a proporção de compradores por combinação, sempre incluindo quem ignorou o cupom.
+Política|Sem cupom|Com cupom
+Sem mídia|4,0%|5,5%
+Com mídia|4,5%|6,5%
+Ganho da mídia|+0,5 p.p.|+1,0 p.p.
+A conta da combinação|A mídia sozinha acrescenta 0,5 ponto percentual e o cupom sozinho acrescenta 1,5 ponto. Se os efeitos apenas se somassem, o pacote chegaria a 6%. A taxa observada de 6,5% deixa uma interação positiva estimada em 0,5 ponto.
+O que muda para a gestão|Para 10 mil clientes que já têm cupom, a diferença de 1 ponto equivale a 100 compradores adicionais. Para 10 mil sem cupom, o ganho de 0,5 ponto equivale a 50. Esses dois efeitos condicionais podem orientar a prioridade de mídia, desde que a margem e a precisão justifiquem a escolha.
+Onde entra o custo escondido|O desconto pode alcançar pessoas que comprariam de qualquer forma. Multiplicar apenas os 100 compradores adicionais pelo desconto subestima a despesa. Some os descontos concedidos a todos os compradores de cada célula e compare a contribuição por elegível.
+Peça o intervalo da interação e repita o contraste com margem como resultado. Uma combinação pode apresentar sinergia na conversão e destruir valor depois dos descontos.
+10|Por que os canais reivindicam mais vendas que o total?
+Uma marca mede busca, vídeo e mensagens de relacionamento. Uma pessoa pode assistir ao vídeo, pesquisar a marca e comprar depois de abrir um e-mail. O holdout global acompanha o mesmo grupo excluído durante todo o trimestre.
+Métrica trimestral|Valor
+Compradores em 10 mil com portfólio|1.150
+Compradores em 10 mil no controle|1.000
+Soma dos créditos dos canais|260
+Um total e várias atribuições|A política completa apresenta uma diferença de 150 compradores por 10 mil, lift de 15%. Os 260 créditos medem outra coisa. Podem incluir dupla contagem e compras que aconteceriam espontaneamente. A diferença de 110 não mede, por si só, a duplicação.
+Por que não repartir os 150 proporcionalmente?|Se o vídeo gerou interesse e a busca ajudou a finalizar a compra, retirar um canal pode mudar o valor do outro. O ganho de retirar apenas busca deve ser estimado mantendo os demais canais disponíveis. É uma política diferente de remover todos ao mesmo tempo.
+Como auditar a persistência|Peça a taxa mensal de clientes do controle alcançados por qualquer canal. Confira novos cadastros, mudança de aparelho e reentrada após cancelamento. Excluir da análise quem vazou pode retirar justamente os clientes mais ativos e alterar a comparação.
+Use o contraste global para discutir o valor do portfólio. Para mover verba entre canais, proponha um braço adicional sem o canal em questão e mantenha a política do restante explícita.
+11|Um lance maior comprou mais alcance ou só mudou o preço?
+O anunciante testa dois multiplicadores antes de disputar o mesmo tipo de inventário. Cada grupo tem 10 mil clientes. O lance alto pode alterar o conjunto de pessoas alcançadas e também o número de vezes que elas recebem o anúncio.
+Indicador|Lance baixo|Lance alto
+Pessoas alcançadas|2.000|3.000
+Compradores|410|430
+Gasto|R$ 4.000|R$ 6.000
+O que a comparação mede diretamente|O aumento do lance veio acompanhado de 20 compradores adicionais a um custo extra de R$ 2 mil. A estimativa é de R$ 100 por comprador adicional. Uma contribuição de R$ 70 por comprador cobriria R$ 1.400, deixando R$ 600 descobertos.
+A tentação de dividir pelo alcance|A diferença de 20 compras para mil pessoas a mais alcançadas sugere 2 pontos percentuais. Só é possível interpretar essa razão como efeito sobre quem passou a receber mídia se o lance agir pela exposição definida e as demais condições causais forem defensáveis.
+Um contraexemplo concreto|Imagine que os 2 mil clientes que já receberiam mídia passaram de uma para quatro impressões. As 20 compras extras podem ter vindo dessas repetições. O indicador binário de alcance registra mudança zero para esses clientes e atribui todo o ganho aos novos alcançados.
+Peça histogramas de frequência e preço por posição. Se as doses mudaram, mantenha a recomendação no nível da política de lance. Para estimar o valor de mais uma impressão, desenhe um teste específico de frequência.
+12|Qual região representa a empresa?
+Uma rede testa mídia em cidades de tamanhos muito diferentes. Depois do sorteio, a equipe estima o ganho em cada faixa de porte comparando praças tratadas e de controle. O conselho quer saber o impacto para o consumidor médio da rede.
+Porte|Regiões|Clientes por região|Ganho médio
+Pequeno|8|10.000|+1,0 p.p.
+Grande|2|100.000|−0,2 p.p.
+Total|10|280.000 na rede|Depende dos pesos
+Se a unidade de interesse for a cidade|Cada cidade recebe o mesmo peso. A conta é (8 × 1,0 − 2 × 0,2) / 10 = 0,76 ponto percentual. Esse valor descreve o ganho médio entre cidades e dá muito peso às oito pequenas.
+Se a unidade de interesse for o cliente|As cidades pequenas somam 80 mil clientes e projetam 800 compradores a mais. As grandes somam 200 mil e projetam 400 a menos. O saldo de 400 em 280 mil equivale a cerca de 0,143 ponto percentual. Essa projeção pressupõe que os efeitos por porte sejam transferíveis.
+Por que 280 mil clientes podem ser insuficientes|A mídia foi sorteada entre dez cidades. Um único evento econômico em uma das duas maiores pode mudar muito a projeção. O intervalo de confiança precisa refletir esse sorteio e o número reduzido de mercados, sobretudo no estrato grande.
+Defina os pesos com a população anterior à campanha. Peça os dois resultados e uma análise de sensibilidade por cidade. Se a decisão depende das duas maiores, faça um plano de validação específico para elas.
+13|Um bom par consegue prever a semana seguinte?
+Duas cidades vendem volumes diferentes, mas costumam crescer juntas. A equipe usa as primeiras semanas para escolher o par e reserva as últimas semanas anteriores à campanha para verificar se a relação se mantém. O sorteio define qual recebe a mídia.
+Pedidos por período|Cidade A|Cidade B
+Antes da campanha|1.000|800
+Durante a campanha|1.200|880
+Crescimento|20%|10%
+Se a relação histórica for proporcional|A vendia 1,25 vez o volume de B. Mantendo essa proporção, as 880 vendas de B projetam 1.100 vendas em A sem campanha. A diferença estimada é de 100 pedidos. O lift relativo ao nível projetado é de 9,1%.
+Se a diferença histórica for constante|A tinha 200 pedidos a mais. Somando 200 aos 880 de B, a previsão cai para 1.080 e o ganho sobe para 120. Essa é a lógica do DiD em níveis. As duas hipóteses podem parecer razoáveis com apenas uma linha de histórico.
+Como escolher entre as duas contas|Compare os erros das previsões nas semanas que ficaram fora do pareamento. Examine datas promocionais, sazonalidade e abertura de lojas. Defina a regra antes de observar o resultado da campanha para evitar que a preferência pelo maior ganho escolha o modelo.
+O exemplo explica um par. Para tomar uma decisão, peça a distribuição dos ganhos entre vários pares e a evidência de sorteio dentro de cada dupla. Se uma praça foi escolhida pela expectativa de crescimento, investigue esse viés.
+14|Uma pausa de uma semana pode enganar
+A empresa mantém publicidade contínua há meses. Para estimar o custo de interrompê-la, sorteia regiões para uma pausa de quatro semanas. Nas demais, mantém a rotina. A tabela resume pedidos semanais em grupos de tamanho comparável.
+Período|Pausa|Continuidade
+Antes da pausa|1.000|1.000
+Semana 1|990|1.000
+Semana 4|900|1.000
+A data de leitura muda o resultado|Na primeira semana o grupo que desligou perde 10 pedidos em mil, ou 1%. Na quarta perde 100, ou 10%. A queda da quarta semana descreve aquele momento. Para medir o efeito acumulado da pausa, some todas as semanas, incluindo a segunda e a terceira.
+Por que a queda pode demorar|Uma pessoa que conheceu o produto antes da pausa pode concluir a compra dias depois. A empresa ainda recebe parte do benefício da mídia passada. À medida que essas compras se esgotam, o efeito da ausência de publicidade pode aparecer com mais clareza.
+Como distinguir memória de outro choque|Um problema de estoque na quarta semana também produziria uma queda. Verifique disponibilidade, preços e funcionamento das lojas. Acompanhe a retomada e veja se o desempenho se recompõe, lembrando que religar a campanha pode exigir uma nova fase de aprendizado.
+Peça curvas semanais e um horizonte ligado ao ciclo de compra. Para prever a economia anual, exija evidência de estabilidade. Multiplicar a primeira ou a última semana por 52 pode levar a cortes ruins.
+15|O retorno histórico é diferente do retorno da expansão
+A campanha tem boa receita atribuída e a consultoria propõe elevar a verba. O teste em praças comparáveis permite estimar o que a expansão adiciona. Considere os valores abaixo já ajustados para o mesmo tamanho de mercado e período.
+Indicador|Manter|Expandir
+Gasto efetivo|R$ 100 mil|R$ 120 mil
+Receita líquida|R$ 500 mil|R$ 530 mil
+Margem antes da mídia|40%|40%
+O que rende o próximo real?|A expansão acrescenta R$ 30 mil de receita e R$ 20 mil de gasto. Cada real a mais de mídia retorna R$ 1,50 em receita incremental. A razão de R$ 530 mil sobre R$ 120 mil inclui vendas que aconteceriam mesmo sem a expansão.
+O que sobra para a empresa?|Com margem de 40%, os R$ 30 mil geram R$ 12 mil de contribuição. Depois do gasto extra de R$ 20 mil, o saldo incremental é negativo em R$ 8 mil. Com essa margem constante, o retorno de equilíbrio é 1 / 0,40 = 2,5 em receita por real de mídia.
+O próximo degrau pode ser diferente|Os novos lances podem comprar pessoas de menor propensão ou elevar a frequência na mesma audiência. Um teste de 100 para 120 mil informa essa faixa específica. Um aumento para 200 mil precisaria de outra evidência sobre a curva de resposta.
+Peça a incerteza da diferença de contribuição, preferencialmente calculada no nível sorteado. Se o gasto adicional variar pouco ou mudar de sinal entre praças, uma razão média pode ficar instável.
+16|Quanto risco existe em declarar o corte seguro?
+A diretoria aceita economizar verba se a perda de pedidos ficar abaixo de 3%. Antes do teste, registra essa tolerância e define o período de acompanhamento. Duas consultorias apresentam a mesma estimativa central, com precisões diferentes.
+Estudo|Efeito estimado|Intervalo de 95%
+Amostra pequena|−1%|−6% a +4%
+Amostra maior|−1%|−2,5% a +0,5%
+Limite de perda aceito|−3%|Definido antes
+Por que a mesma média muda a decisão|No primeiro estudo, os dados ainda admitem queda de 6%. No segundo, o limite inferior é −2,5%, acima do piso de −3%. Sob a regra de usar esse intervalo, apenas o segundo oferece precisão suficiente para excluir a perda considerada inaceitável.
+Como chegar à tolerância comercial|Se a rede vende 10 mil pedidos e cada um deixa R$ 50 de margem, perder 300 pedidos custa R$ 15 mil. Se o corte economiza R$ 15 mil, esses 3% representam o equilíbrio imediato. Recompra futura e custo de reativar clientes podem justificar uma margem mais restrita.
+Que detalhe estatístico combinar antes?|Formalize o teste de não inferioridade, a direção da comparação e o nível de confiança. Os percentuais do quadro são mudanças relativas nos pedidos. Um limite em pontos percentuais de conversão teria outra escala e outra interpretação.
+Peça o limite de perda em pedidos e reais. Se a resposta comercial for apenas “não houve diferença significativa”, solicite o intervalo e compare sua ponta desfavorável com o risco aceito pela empresa.
+17|Uma promoção local amplifica a mídia ou só muda a loja de compra?
+A rede sorteia 24 regiões, seis por combinação de mídia e promoção. O indicador é a média de pedidos por região na janela. Os territórios têm tamanho comparável. A oferta aparece nas vitrines e os anúncios são segmentados por localização.
+Política|Sem promoção|Com promoção
+Sem mídia|1.000|1.150
+Com mídia|1.040|1.260
+Ganho da mídia|40|110
+Como ler os quatro grupos|A mídia acrescenta 40 pedidos sem oferta e 110 com oferta. A diferença de 70 pedidos por região é a interação estimada. Ela representa o ganho adicional de combinar as ações além da soma dos ganhos isolados, na escala de pedidos.
+Quando a soma da rede muda menos|Imagine que compradores da cidade vizinha viajem para aproveitar o desconto. A loja promovida registra o pedido, enquanto a vizinha perde uma venda. Se a vizinha era controle, o mesmo deslocamento eleva um lado da comparação e reduz o outro.
+Como procurar esse deslocamento|Recalcule o resultado por residência do comprador e compare com o resultado por loja. Examine regiões de fronteira e a variação da rede inteira. Se houver muito tráfego entre cidades, considere sortear áreas maiores que contenham os deslocamentos habituais.
+Peça o intervalo da interação usando as 24 regiões e o detalhamento da execução por célula. Uma região sem estoque pode afetar fortemente uma média formada por seis mercados.
+18|A regra anterior continua afetando o bloco seguinte?
+Um aplicativo testa duas regras para distribuir pedidos entre entregadores. Cada zona alterna entre A e B em blocos sorteados de uma hora. A equipe mede minutos até a entrega. Tempos menores são melhores.
+Período observado|Regra A|Regra B
+Primeiros 15 minutos|36 min|30 min
+45 minutos restantes|28 min|30 min
+Média com volume uniforme|30 min|30 min
+Por que as médias empatam|Na regra A, um quarto dos pedidos demora 36 minutos e os demais demoram 28. A média é 30. Se a fila deixada pelo bloco anterior explicar a lentidão inicial, parte do custo atribuído a A pode ter sido produzido por B.
+Qual pergunta o gestor quer responder?|Para operar continuamente com A, pode interessar o desempenho depois que as filas se ajustam. Para uma operação que troca de regra várias vezes por dia, as transições fazem parte do custo. Excluir os primeiros minutos muda a pergunta respondida.
+Como testar a hipótese da fila|Compare blocos A após A com blocos A após B, quando o calendário permitir. Examine filas existentes na troca e horários de pico. Se o desenho sempre alternar A e B, faltam sequências para separar livremente a política atual da anterior.
+Peça uma janela de transição definida com dados operacionais anteriores e uma análise de sensibilidade. Escolher o descarte que produz a maior diferença depois do teste cria uma vantagem artificial.
+19|Como medir o efeito em quem não recebeu cupom?
+Uma empresa sorteia bairros para distribuir cupons a 0%, 50% ou 100% dos clientes. Nos bairros de 50%, também sorteia quem recebe a oferta. A campanha pode gerar conversa entre vizinhos ou aumentar filas nas lojas locais.
+Cobertura do bairro|Sem cupom|Com cupom
+0%|4%|Não existe
+50%|5%|8%
+100%|Não existe|9%
+O efeito direto|Dentro dos bairros de 50%, quem recebeu cupom converteu 8% e quem ficou sem cupom converteu 5%. A diferença direta é de 3 pontos percentuais naquele ambiente. O grupo sem cupom também convive com uma campanha ativa no bairro.
+O efeito indireto e o total|Compare clientes sem cupom em bairros de 50% e de 0%. A diferença de 1 ponto sugere benefício indireto. Para a cobertura integral, compare os 9% dos bairros com 100% de oferta aos 4% dos bairros sem campanha. O efeito total é de 5 pontos.
+Por que 3 mais 1 não chega a 5?|Somar o direto e o indireto medidos a 50% produz 4 pontos, a diferença entre 8% e 4%. A exposição dos vizinhos muda de novo quando a cobertura passa para 100%. Redes, filas e competição podem reagir de forma não linear.
+Se a proposta for distribuir a oferta a todos, peça dados em saturações altas e um controle puro. Confira se os bairros realmente separam as relações sociais e se há vários bairros em cada nível.
+20|O teto diário deixa parte do dia sem teste
+Uma rede separa R$ 1.000 por região por dia. A plataforma pode consumir tudo cedo ou distribuir a verba. Duas regras com o mesmo limite compram exposições em momentos diferentes. O quadro ilustra como cada uma distribui os gastos.
+Horário|Consumo rápido|Distribuição gradual
+Manhã|R$ 800|R$ 300
+Tarde|R$ 200|R$ 300
+Noite|R$ 0|R$ 400
+Por que o teto muda o público|Se a demanda de maior valor aparece à noite, esgotar a verba à tarde exclui clientes que poderiam responder melhor. O efeito estimado vale para a combinação entre limite, regra de distribuição e comportamento do mercado naquele período.
+O erro de analisar só até a verba acabar|Truncar a janela no instante de esgotamento pode comparar horários diferentes em cada região. Uma região com demanda alta pode gastar antes do almoço. Mantenha uma janela comum de vendas, incluindo compras posteriores ao último anúncio.
+Qual comparação precisa de outro grupo?|Comparar consumo rápido com ausência de campanha estima o valor dessa operação limitada. Para avaliar a distribuição gradual, sorteie também essa política. As colunas mostram apenas despesas. Para escolher uma vencedora, ainda faltam vendas incrementais e margem.
+Peça um gráfico de saldo e exposição por hora para cada região. Se a recomendação for aumentar o teto, exija uma variação específica do limite com a regra de distribuição mantida.
+21|Quando a variante ganha às custas do controle
+Uma plataforma compara dois algoritmos de compra com metade do tráfego em cada braço. O anunciante tem R$ 10 mil. Com saldo comum, a versão mais agressiva consome a maior parte da verba antes que o controle tenha oportunidade de disputar espaços.
+Indicador com saldo comum|Algoritmo A|Algoritmo B
+Tráfego alocado|50%|50%
+Gasto|R$ 3.000|R$ 7.000
+Pedidos atribuídos|90|175
+Como ler os dois placares|B registra 85 pedidos a mais, mas recebeu R$ 4 mil adicionais. A registra 30 pedidos por R$ 1.000 e B registra 25. Nenhuma dessas contas resolve o que aconteceria se toda a operação migrasse para B com a mesma verba.
+O que a divisão muda|Reserve R$ 5 mil para cada metade do tráfego. A partir daí, o gasto de B deixa de retirar diretamente saldo de A. Registre sobras. Se A gastar apenas R$ 4 mil, transferir automaticamente o restante para B reconecta os braços e muda a regra avaliada.
+O que continua compartilhado|Os dois grupos ainda podem disputar inventário, alterar preços ou alimentar o mesmo modelo de aprendizagem. Compare taxas de vitória e preços em momentos de esgotamento. Uma comparação entre mercados separados pode revelar interferência residual.
+Pergunte se a decisão é escolher o algoritmo ou a forma de dividir a verba. Para a primeira, mantenha a regra orçamentária comparável. Para a segunda, sorteie mercados entre caixa compartilhado e separado.
+22|Quem ficou com a venda do concorrente?
+Um marketplace promove produtos de vendedores participantes para parte dos compradores. O primeiro relatório destaca a receita desses vendedores. A área comercial reconcilia os pedidos de todos os lojistas, incluindo os que perderam posição na busca.
+Pedidos por grupo|Referência|Com promoção
+Vendedores promovidos|400|520
+Demais vendedores|600|510
+Mercado inteiro|1.000|1.030
+O que a reconciliação revela|Os promovidos ganharam 120 pedidos, enquanto os demais perderam 90. O saldo foi de 30 pedidos, ou 3% do mercado. A diferença é compatível com redistribuição. Para atribuir exatamente 90 trocas à promoção seria necessário rastrear e identificar as substituições.
+Por que sortear os dois lados?|Ao sortear compradores e vendedores, surgem quatro combinações. Compare o que acontece com um vendedor sem promoção quando atende clientes incluídos ou excluídos da nova política. A distribuição das vendas ajuda a revelar por onde o efeito se propaga.
+O limite da projeção|Se um produto acaba cedo, os próximos clientes precisam escolher outra oferta. Quando todos os vendedores entram, a posição privilegiada deixa de ser exclusiva. As diferenças entre células no mercado misto podem desaparecer ou mudar de sinal em uma implantação integral.
+Peça o efeito em pedidos concluídos, cancelamentos, margem e concentração por vendedor. Para estimar o saldo de uma expansão, prefira testar a política inteira em mercados com estoques independentes.
+23|Quando faz sentido dividir o ganho pela exposição?
+Uma plataforma sorteará a permissão para entrar no leilão. Neste caso simples, a chance de admissão é igual para todos e cada cliente pode receber no máximo uma impressão. Quem entra ainda precisa vencer a disputa. Todos são acompanhados até o fim.
+Indicador|Admitidos|Bloqueados
+Clientes|10.000|10.000
+Expostos|2.000|0
+Compradores|520|500
+Primeiro, meça a permissão|A taxa de compra é de 5,2% entre admitidos e 5% entre bloqueados. A permissão acrescenta 0,2 ponto percentual. A exposição cresce de zero para 20%. Esse segundo contraste é chamado de primeiro estágio. Ele mede quanto o sorteio realmente mudou a entrega.
+Depois, examine a razão|Dividir 0,002 por 0,20 resulta em 0,01, ou 1 ponto percentual. Sob as hipóteses da ficha anterior, esse é o efeito médio entre as pessoas que só recebem o anúncio por causa da permissão. A interpretação é local a esse grupo.
+Quando a mesma conta desanda|Se a exposição mudasse apenas 0,5 ponto percentual, a mesma diferença de compra produziria uma razão de 40 pontos. Pequenas flutuações nas compras ou na entrega alterariam muito o resultado. Peça um intervalo que incorpore a incerteza de ambas as medidas.
+Se as probabilidades de admissão variam por hora ou perfil, peça os registros dessas probabilidades e o ajuste correspondente. Uma comparação bruta pode favorecer horários com maior intenção de compra.
+24|Um salto no corte pode ter duas explicações
+Um programa libera publicidade personalizada a partir de uma nota de 70 pontos. A equipe estima a conversão imediatamente de cada lado do limite usando clientes próximos. Os percentuais abaixo são valores previstos no corte por duas regressões locais.
+Janela do modelo|Abaixo de 70|Acima de 70|Salto
+De 65 a 75|4,0%|5,0%|1,0 p.p.
+De 68 a 72|4,2%|4,9%|0,7 p.p.
+De 69 a 71|4,3%|4,8%|0,5 p.p.
+Por que olhar perto da fronteira?|Uma pessoa com 90 pontos pode comprar mais que outra com 40 mesmo sem publicidade. Perto de 70, a aposta é que a propensão natural varie suavemente. Ajustar uma tendência de cada lado permite estimar o salto exatamente onde a regra muda.
+O que a variação das janelas ensina|Ampliar a janela fornece mais observações, mas pode misturar trechos com curvaturas distintas. Estreitar reduz essa extrapolação e costuma elevar a incerteza. A variação de 0,5 a 1 ponto pede intervalos e uma regra de escolha justificada antes da leitura dos resultados.
+Uma investigação que muda o parecer|Imagine que, aos 70 pontos, o cliente também ganhe frete grátis. Mesmo um salto estável pode representar o pacote inteiro. Se o cliente puder ajustar a nota para cruzar o limite, verifique concentração logo acima de 70 e mudanças em compras anteriores.
+Peça o regulamento completo e um gráfico com observações dos dois lados. Use a estimativa para decisões próximas ao corte. Para avaliar expansão à base inteira, procure outro desenho.
+25|O controle sintético teria acertado antes da campanha?
+Uma rede escolheu uma capital para lançar uma campanha. A equipe procura uma combinação de outras cidades que reproduza suas vendas semanais. Ajusta os pesos com as primeiras semanas e deixa quatro semanas anteriores à estreia fora do ajuste.
+Cidade doadora|Peso|Vendas no teste|Contribuição
+A|50%|1.000|500
+B|30%|800|240
+C|20%|1.200|240
+Monte a referência|A soma ponderada é de 980 pedidos. A capital registrou 1.050. O ganho estimado é de 70 pedidos, com lift de 70 / 980 = 7,1%. O cálculo pressupõe que a combinação continue representando a capital na ausência da campanha.
+Tente derrubar a conclusão|Nas quatro semanas reservadas, suponha que o modelo tenha subestimado as vendas em 55, 80, 65 e 75 pedidos. O erro médio anterior já era de 68,75 pedidos. Um ganho de 70 durante a campanha pode ser a continuação do mesmo erro. Subtrair o erro mecanicamente também não garante uma estimativa válida.
+Como pedir uma validação melhor|Simule lançamentos em datas sem campanha e repita o procedimento em cidades não tratadas. Retire a doadora A, que concentra metade do peso, e refaça o ajuste. Verifique se o efeito muda de sinal e se alguma doadora recebeu a mídia por engano.
+Neste exemplo, suspenda a atribuição dos 70 pedidos. Solicite validação prospectiva em outra janela e uma descrição das opções usadas no GeoLift ou no método alternativo, incluindo como o intervalo foi obtido.

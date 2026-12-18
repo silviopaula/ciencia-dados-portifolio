@@ -1,0 +1,27 @@
+{
+  "holdout_share": 0.25,
+  "min_controls": 2,
+  "horizons": [
+    0,
+    1,
+    2,
+    3,
+    7
+  ],
+  "scenarios": {
+    "S00": {
+      "null": true
+    },
+    "S01": {},
+    "S04": {
+      "hetero": true
+    },
+    "S09": {
+      "decay": 0.7
+    },
+    "S04_S09": {
+      "hetero": true,
+      "decay": 0.7
+    }
+  }
+}

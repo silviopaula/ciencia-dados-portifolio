@@ -1,0 +1,1 @@
+"""Simulações pareadas de incrementalidade."""

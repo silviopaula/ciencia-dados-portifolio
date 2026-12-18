@@ -1,0 +1,80 @@
+{
+  "n": 1000,
+  "geos": 20,
+  "reps": 3,
+  "pre": 14,
+  "days": 14,
+  "follow": 7,
+  "seed": 42,
+  "alpha": 0.05,
+  "baseline": 0.01,
+  "tau": 0.005,
+  "b_multiplier": 1.4,
+  "coupon": 0.002,
+  "interaction": 0.001,
+  "cap": 4,
+  "threshold": 0.5,
+  "margin": 0.3,
+  "discount": 0.1,
+  "scenarios": {
+    "S00": {
+      "null": true
+    },
+    "S01": {},
+    "S02": {
+      "selection": 1
+    },
+    "S03_05": {
+      "reach": 0.05
+    },
+    "S03_10": {
+      "reach": 0.1
+    },
+    "S03_20": {
+      "reach": 0.2
+    },
+    "S03_80": {
+      "reach": 0.8
+    },
+    "S04": {
+      "hetero": true
+    },
+    "S05": {
+      "trend": 0.02
+    },
+    "S06": {
+      "leak": 0.1
+    },
+    "S07": {
+      "noise": 2
+    },
+    "S08": {
+      "spill": 0.04
+    },
+    "S09": {
+      "decay": 0.7
+    },
+    "S10": {
+      "logit": true
+    },
+    "S11": {
+      "budget": 0.012
+    },
+    "S12": {
+      "stock": 1
+    },
+    "S13": {
+      "placebo": 0.002
+    },
+    "S14": {
+      "selection": 1,
+      "hetero": true,
+      "reach": 0.2,
+      "decay": 0.6,
+      "budget": 0.006
+    }
+  },
+  "sellers": 30,
+  "skus": 100,
+  "campaigns": 2
+}
